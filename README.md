@@ -17,7 +17,7 @@ code from the videos.
 
 | Folder | What | Status |
 |---|---|---|
-| `docs/vision.md` | The idea, the principles, the roadmap | Coming soon |
+| [`docs/vision.md`](docs/vision.md) | The idea, the principles, the roadmap | v1 |
 | [`protocol/`](protocol/) | How devices talk to the hub: MQTT topics + JSON Schemas, based on W3C WoT Thing Description 1.1 | v0.1 draft |
 | [`demos/`](demos/) | Code from the videos, e.g. [a small AI in ten lines](demos/f1-ten-lines/) | F1 ready |
 | `firmware/`, `templates/` | ESP32 + Arduino Uno firmware, device templates | Coming in phase 1 |
@@ -32,7 +32,7 @@ The hosted dashboard, API and MCP server will be free to use.
 
 ## Get involved
 
-- Read the [protocol](protocol/README.md); open an issue with questions or ideas.
+- Read the [vision](docs/vision.md) and the [protocol](protocol/README.md); open an issue with questions or ideas.
 - See [CONTRIBUTING.md](CONTRIBUTING.md). Device templates are the easiest first contribution once phase 1 lands.
 - The project is built in public, with a video for each step (English and Persian, with subtitles), from the IoT Mentor channel ([iotmentor.dev](https://iotmentor.dev)).
 
