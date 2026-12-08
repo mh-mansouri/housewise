@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Housewise: say it, your home codes it</title>
+<meta name="description" content="Housewise is an open smart home with its own AI. Describe a device in plain words; the AI on your hub writes its code, plain code checks every action, and it keeps working offline.">
+<meta property="og:title" content="Housewise: say it, your home codes it">
+<meta property="og:description" content="An open smart home with its own AI. It lives on your hub, works offline, and plain code checks everything it does.">
+<meta property="og:url" content="https://housewise.dev/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://housewise.dev/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2d5c'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='19' r='2.4' fill='%23f4b942'/%3E%3C/svg%3E">
+<style>
+  :root { --plum: #6b2d5c; --plum-dark: #4a1f40; --gold: #f4b942; --ink: #1f1a24; --muted: #5d5566; --bg: #fbf8fa; --card: #ffffff; --line: #e8dfe6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--plum); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  header { background: var(--plum); color: #fff; padding: 64px 0 56px; }
+  header .brand { font-weight: 700; letter-spacing: .02em; opacity: .85; margin: 0 0 18px; }
+  header h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 16px; }
+  header h1 span { color: var(--gold); }
+  header p { font-size: 1.15rem; max-width: 640px; margin: 0 0 28px; opacity: .95; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; margin: 0 10px 10px 0; }
+  .btn.main { background: var(--gold); color: var(--ink); }
+  .btn.alt { border: 2px solid rgba(255,255,255,.6); color: #fff; }
+  section { padding: 52px 0 8px; }
+  h2 { font-size: 1.6rem; margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--plum-dark); }
+  .card p { margin: 0; color: var(--muted); }
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 0; padding: 0; list-style: none; }
+  .flow li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .95rem; }
+  .flow li.now { background: var(--plum); color: #fff; border-color: var(--plum); }
+  .flow li + li::before { content: "→ "; color: var(--muted); }
+  .flow li.now + li::before { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f3ecf1; font-size: .95rem; }
+  tr:last-child td { border-bottom: 0; }
+  footer { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="brand">HOUSEWISE</p>
+    <h1>Say it. <span>Your home codes it.</span></h1>
+    <p>Housewise is an open smart home with its own AI. It lives on your hub, works when the internet is down, and plain code checks everything it does.</p>
+    <a class="btn main" href="https://github.com/mh-mansouri/housewise">See it on GitHub</a>
+    <a class="btn alt" href="#videos">Watch the videos</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card"><h3>Device Programmer</h3><p>You describe a device in plain words. The AI on your hub writes its config or firmware, a build-and-test loop checks it, and after your OK it is updated over the air.</p></div>
+      <div class="card"><h3>Home Manager</h3><p>A second AI runs the home day to day. It proposes; plain code checks each action against the device's description, then acts.</p></div>
+      <div class="card"><h3>Hub</h3><p>A Raspberry Pi on your network holds the device list, rules and updates. Rules and controls keep running with no AI and no internet.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Built to be safe</h2>
+    <table>
+      <tr><th>Rule</th><th>What it means</th></tr>
+      <tr><td>The AI lives at home</td><td>Both models run on your hub, offline. Your data stays home by default.</td></tr>
+      <tr><td>The AI is never in the live control loop</td><td>The AI proposes, code checks, code acts.</td></tr>
+      <tr><td>Risky actions ask you</td><td>Heat, locks, doors and anything on mains need your yes, every time.</td></tr>
+      <tr><td>No firmware without your OK</td><td>Every device update waits for your approval.</td></tr>
+      <tr><td>An open protocol</td><td>Any device that speaks the <a href="https://github.com/mh-mansouri/housewise/tree/main/protocol">Housewise protocol</a> can join, whoever built it.</td></tr>
+    </table>
+  </section>
+
+  <section id="videos">
+    <h2>Built in public, one video per step</h2>
+    <div class="grid">
+      <div class="card"><h3>F1: Why Python and C++?</h3><p>The plan, and a small AI in ten lines. Premieres Monday 21 Dec 2026 (English) and Sunday 20 Dec (Persian), with subtitles.<br><a href="https://youtu.be/PvPaIPzfx_0">Watch on YouTube</a> · <a href="https://github.com/mh-mansouri/housewise/tree/main/demos/f1-ten-lines">Code</a></p></div>
+      <div class="card"><h3>F2: What 0.6 billion parameters really means</h3><p>We load a small model, count every parameter, and work out the memory it needs at 16, 8 and 4 bits. Coming early January 2027.<br><a href="https://github.com/mh-mansouri/housewise/tree/main/demos/f2-count-parameters">Code</a></p></div>
+      <div class="card"><h3>The channel</h3><p>All episodes, in English and Persian, are on the IoT Mentor channel.<br><a href="https://www.youtube.com/@iotmentor">youtube.com/@iotmentor</a></p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where we are</h2>
+    <ul class="flow">
+      <li class="now">P0 Setup</li><li>P1 Working home, no AI</li><li>P2 Device Programmer</li><li>P3 Home Manager, offline</li><li>P4 Fine-tuning</li><li>P5 Free public product</li><li>P6 Community</li>
+    </ul>
+    <p>Read the full <a href="https://github.com/mh-mansouri/housewise/blob/main/docs/vision.md">vision and roadmap</a>.</p>
+  </section>
+
+  <section>
+    <h2>Open core</h2>
+    <div class="grid">
+      <div class="card"><h3>Open (Apache-2.0)</h3><p>Vision and roadmap, device protocol and schemas, device firmware, device templates, sample tests, guides, and the code from the videos.</p></div>
+      <div class="card"><h3>Not open</h3><p>The AI models and their training data, the hub and the cloud service. The hosted dashboard, API and MCP server will be free to use.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Housewise · <a href="https://github.com/mh-mansouri/housewise">GitHub</a> · <a href="https://github.com/mh-mansouri/housewise/blob/main/LICENSE">Apache License 2.0</a> · A project from <a href="https://iotmentor.dev">IoT Mentor</a>
+  </div>
+</footer>
+
+</body>
+</html>
