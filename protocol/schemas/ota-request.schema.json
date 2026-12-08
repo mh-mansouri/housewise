@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://housewise.dev/protocol/v0.1/ota-request.schema.json",
+  "title": "Housewise OTA request v0.1 (hub to device)",
+  "type": "object",
+  "required": ["id", "version", "url", "sha256", "size"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,40}$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "url": { "type": "string", "pattern": "^https?://\\S+$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "size": { "type": "integer", "minimum": 1 }
+  },
+  "additionalProperties": false
+}

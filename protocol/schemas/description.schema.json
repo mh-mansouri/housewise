@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://housewise.dev/protocol/v0.1/description.schema.json",
+  "title": "Housewise device description v0.1",
+  "description": "A profile of the W3C WoT Thing Description 1.1 with the MQTT binding. Topic names are checked by tools/validate.py.",
+  "type": "object",
+  "required": ["@context", "id", "title", "securityDefinitions", "security", "housewise:protocol", "housewise:hardware", "housewise:firmware", "events"],
+  "properties": {
+    "@context": {
+      "type": "array",
+      "prefixItems": [{ "const": "https://www.w3.org/2022/wot/td/v1.1" }],
+      "contains": {
+        "type": "object",
+        "required": ["mqv", "housewise"],
+        "properties": {
+          "mqv": { "const": "https://w3c.github.io/wot-binding-templates/ontology/mqtt#" },
+          "housewise": { "const": "https://housewise.dev/ns#" }
+        }
+      }
+    },
+    "@type": { "const": "Thing" },
+    "id": { "type": "string", "pattern": "^urn:housewise:dev:[a-z0-9][a-z0-9-]{1,30}[a-z0-9]$" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "description": { "type": "string", "maxLength": 300 },
+    "housewise:protocol": { "const": "0.1" },
+    "housewise:hardware": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "housewise:firmware": { "$ref": "#/$defs/semver" },
+    "housewise:heartbeat_s": { "type": "integer", "minimum": 10, "maximum": 86400 },
+    "securityDefinitions": { "type": "object", "minProperties": 1 },
+    "security": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      ]
+    },
+    "properties": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/property" }
+    },
+    "actions": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/action" }
+    },
+    "events": {
+      "type": "object",
+      "required": ["error"],
+      "propertyNames": { "$ref": "#/$defs/name" },
+      "additionalProperties": { "$ref": "#/$defs/event" }
+    }
+  },
+  "$defs": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+    "semver": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "href": { "type": "string", "pattern": "^mqtts?://[^/\\s]+/?$" },
+    "qos": { "enum": ["0", "1", "2"] },
+    "json": { "const": "application/json" },
+    "property": {
+      "type": "object",
+      "required": ["type", "readOnly", "observable", "forms"],
+      "properties": {
+        "type": { "enum": ["boolean", "integer", "number", "string"] },
+        "readOnly": { "const": true },
+        "observable": { "const": true },
+        "forms": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/propertyForm" } }
+      }
+    },
+    "propertyForm": {
+      "type": "object",
+      "required": ["href", "op", "mqv:filter", "mqv:retain"],
+      "properties": {
+        "href": { "$ref": "#/$defs/href" },
+        "op": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "enum": ["readproperty", "observeproperty", "unobserveproperty"] }
+        },
+        "mqv:filter": { "type": "string" },
+        "mqv:retain": { "const": true },
+        "mqv:qos": { "$ref": "#/$defs/qos" },
+        "contentType": { "$ref": "#/$defs/json" }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": ["housewise:risky", "forms"],
+      "properties": {
+        "housewise:risky": { "type": "boolean" },
+        "input": { "type": "object" },
+        "forms": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/actionForm" } }
+      }
+    },
+    "actionForm": {
+      "type": "object",
+      "required": ["href", "op", "mqv:topic"],
+      "properties": {
+        "href": { "$ref": "#/$defs/href" },
+        "op": { "const": "invokeaction" },
+        "mqv:topic": { "type": "string" },
+        "mqv:qos": { "$ref": "#/$defs/qos" },
+        "contentType": { "$ref": "#/$defs/json" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["forms"],
+      "properties": {
+        "data": { "type": "object" },
+        "forms": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/eventForm" } }
+      }
+    },
+    "eventForm": {
+      "type": "object",
+      "required": ["href", "op", "mqv:filter"],
+      "properties": {
+        "href": { "$ref": "#/$defs/href" },
+        "op": { "const": "subscribeevent" },
+        "mqv:filter": { "type": "string" },
+        "mqv:qos": { "$ref": "#/$defs/qos" },
+        "contentType": { "$ref": "#/$defs/json" }
+      }
+    }
+  }
+}

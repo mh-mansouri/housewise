@@ -1,0 +1,216 @@
+{
+  "description": {
+    "@context": [
+      "https://www.w3.org/2022/wot/td/v1.1",
+      {
+        "mqv": "https://w3c.github.io/wot-binding-templates/ontology/mqtt#",
+        "housewise": "https://housewise.dev/ns#"
+      }
+    ],
+    "@type": "Thing",
+    "id": "urn:housewise:dev:porch-light",
+    "title": "Porch light",
+    "description": "12 V LED strip switched by a MOSFET on an ESP32 (low voltage only).",
+    "housewise:protocol": "0.1",
+    "housewise:hardware": "esp32",
+    "housewise:firmware": "0.1.0",
+    "housewise:heartbeat_s": 60,
+    "securityDefinitions": {
+      "basic_sc": {
+        "scheme": "basic",
+        "in": "auto",
+        "description": "MQTT username and password, over TLS"
+      }
+    },
+    "security": "basic_sc",
+    "properties": {
+      "on": {
+        "title": "Light is on",
+        "type": "boolean",
+        "readOnly": true,
+        "observable": true,
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": [
+              "readproperty",
+              "observeproperty"
+            ],
+            "mqv:filter": "housewise/v0/dev/porch-light/prop/on",
+            "mqv:retain": true,
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      },
+      "brightness": {
+        "title": "Brightness",
+        "type": "integer",
+        "unit": "%",
+        "minimum": 0,
+        "maximum": 100,
+        "readOnly": true,
+        "observable": true,
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": [
+              "readproperty",
+              "observeproperty"
+            ],
+            "mqv:filter": "housewise/v0/dev/porch-light/prop/brightness",
+            "mqv:retain": true,
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      }
+    },
+    "actions": {
+      "turn_on": {
+        "title": "Turn on",
+        "housewise:risky": false,
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": "invokeaction",
+            "mqv:topic": "housewise/v0/dev/porch-light/act/turn_on",
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      },
+      "turn_off": {
+        "title": "Turn off",
+        "housewise:risky": false,
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": "invokeaction",
+            "mqv:topic": "housewise/v0/dev/porch-light/act/turn_off",
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      },
+      "toggle": {
+        "title": "Toggle",
+        "housewise:risky": false,
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": "invokeaction",
+            "mqv:topic": "housewise/v0/dev/porch-light/act/toggle",
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      },
+      "set_brightness": {
+        "title": "Set brightness",
+        "housewise:risky": false,
+        "input": {
+          "type": "integer",
+          "unit": "%",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": "invokeaction",
+            "mqv:topic": "housewise/v0/dev/porch-light/act/set_brightness",
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      }
+    },
+    "events": {
+      "error": {
+        "title": "Error",
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": "subscribeevent",
+            "mqv:filter": "housewise/v0/dev/porch-light/event/error",
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      }
+    }
+  },
+  "messages": [
+    {
+      "topic": "housewise/v0/dev/porch-light/avail",
+      "payload": "online"
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/prop/on",
+      "payload": true
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/act/turn_off",
+      "payload": null
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/prop/on",
+      "payload": false
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/act/set_brightness",
+      "payload": 60
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/prop/brightness",
+      "payload": 60
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/hb",
+      "payload": {
+        "uptime_s": 3600,
+        "fw": "0.1.0",
+        "rssi_dbm": -55,
+        "heap_free": 176500
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/ota",
+      "payload": {
+        "id": "ota-0001",
+        "version": "0.2.0",
+        "url": "http://housewise-hub.local:8080/fw/porch-light-0.2.0.bin",
+        "sha256": "9f2b5c8e1d4a7b3c6e0f9a2d5b8c1e4f7a0d3b6c9e2f5a8b1d4c7e0f3a6b9c2d",
+        "size": 912384
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/ota/status",
+      "payload": {
+        "id": "ota-0001",
+        "state": "downloading",
+        "progress": 40
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/ota/status",
+      "payload": {
+        "id": "ota-0001",
+        "state": "done",
+        "version": "0.2.0"
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/event/error",
+      "payload": {
+        "message": "Sensor did not answer",
+        "code": "sensor_timeout"
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/porch-light/avail",
+      "payload": "offline"
+    }
+  ]
+}

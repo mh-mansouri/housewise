@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://housewise.dev/protocol/v0.1/ota-status.schema.json",
+  "title": "Housewise OTA status v0.1 (device to hub)",
+  "type": "object",
+  "required": ["id", "state"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,40}$" },
+    "state": { "enum": ["downloading", "verifying", "rebooting", "done", "failed"] },
+    "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "error": { "type": "string", "minLength": 1, "maxLength": 200 }
+  },
+  "if": { "properties": { "state": { "const": "failed" } } },
+  "then": { "required": ["error"] },
+  "additionalProperties": false
+}

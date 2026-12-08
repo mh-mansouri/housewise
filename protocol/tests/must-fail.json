@@ -1,0 +1,19 @@
+[
+  { "why": "action not in the description", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/act/explode", "payload": null },
+  { "why": "action input out of range", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/act/set_brightness", "payload": 150 },
+  { "why": "input sent to an action that takes none", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/act/turn_off", "payload": { "now": true } },
+  { "why": "property value of the wrong type", "device": "living-room-temp", "topic": "housewise/v0/dev/living-room-temp/prop/temperature", "payload": "hot" },
+  { "why": "property value out of range", "device": "living-room-temp", "topic": "housewise/v0/dev/living-room-temp/prop/humidity", "payload": 140 },
+  { "why": "property not in the description", "device": "front-door", "topic": "housewise/v0/dev/front-door/prop/locked", "payload": true },
+  { "why": "message for another device", "device": "porch-light", "topic": "housewise/v0/dev/front-door/prop/open", "payload": true },
+  { "why": "topic outside housewise/v0", "device": "porch-light", "topic": "home/porch-light/on", "payload": true },
+  { "why": "availability is not online/offline", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/avail", "payload": "maybe" },
+  { "why": "heartbeat without firmware version", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/hb", "payload": { "uptime_s": 5 } },
+  { "why": "OTA request with a bad sha256", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/ota", "payload": { "id": "ota-1", "version": "0.2.0", "url": "http://housewise-hub.local:8080/fw.bin", "sha256": "abc", "size": 10 } },
+  { "why": "OTA failure without an error text", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/ota/status", "payload": { "id": "ota-1", "state": "failed" } },
+  { "why": "action without the risky flag", "device": "porch-light", "drop": ["actions", "turn_off", "housewise:risky"] },
+  { "why": "property form points at the wrong topic", "device": "porch-light", "set": [["properties", "on", "forms", 0, "mqv:filter"], "housewise/v0/dev/porch-light/prop/off"] },
+  { "why": "writable property (changes must go through actions)", "device": "porch-light", "set": [["properties", "on", "readOnly"], false] },
+  { "why": "description without the error event", "device": "front-door", "drop": ["events", "error"] },
+  { "why": "device id with capital letters", "device": "front-door", "set": [["id"], "urn:housewise:dev:Front-Door"] }
+]

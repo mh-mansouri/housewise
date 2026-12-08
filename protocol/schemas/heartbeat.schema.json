@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://housewise.dev/protocol/v0.1/heartbeat.schema.json",
+  "title": "Housewise heartbeat v0.1",
+  "type": "object",
+  "required": ["uptime_s", "fw"],
+  "properties": {
+    "uptime_s": { "type": "integer", "minimum": 0 },
+    "fw": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "rssi_dbm": { "type": "integer", "minimum": -127, "maximum": 0 },
+    "heap_free": { "type": "integer", "minimum": 0 },
+    "battery_pct": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "ts": { "type": "integer", "minimum": 0, "description": "Unix seconds, only if the device knows the time" }
+  },
+  "additionalProperties": false
+}

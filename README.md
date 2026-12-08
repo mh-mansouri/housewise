@@ -1,0 +1,38 @@
+# Housewise
+
+**A smart home that AI can program and run, and that keeps working with no AI and no internet.**
+
+You describe a device in plain words; an AI writes its config or firmware, a build-and-test loop
+checks it, and after your OK it is updated over the air. A second AI runs the home day to day, but
+plain code checks every action it proposes, and the home keeps running on your own network when the
+internet is down.
+
+This repo is the open part of the project: the protocol any device can speak, the firmware, and the
+code from the videos.
+
+## What is here
+
+| Folder | What | Status |
+|---|---|---|
+| `docs/vision.md` | The idea, the principles, the roadmap | Coming soon |
+| [`protocol/`](protocol/) | How devices talk to the hub: MQTT topics + JSON Schemas, based on W3C WoT Thing Description 1.1 | v0.1 draft |
+| [`demos/`](demos/) | Code from the videos, e.g. [a small AI in ten lines](demos/f1-ten-lines/) | F1 ready |
+| `firmware/`, `templates/` | ESP32 + Arduino Uno firmware, device templates | Coming in phase 1 |
+
+## Open core
+
+| Open (this repo, Apache-2.0) | Not open |
+|---|---|
+| Vision and roadmap, device protocol and schemas, device firmware, device templates, sample tests, guides, video demo code | The AI models and their training data, the hub, the cloud service |
+
+The hosted dashboard, API and MCP server will be free to use.
+
+## Get involved
+
+- Read the [protocol](protocol/README.md); open an issue with questions or ideas.
+- See [CONTRIBUTING.md](CONTRIBUTING.md). Device templates are the easiest first contribution once phase 1 lands.
+- The project is built in public, with a video for each step (English and Persian, with subtitles), from the IoT Mentor channel ([iotmentor.dev](https://iotmentor.dev)).
+
+## License
+
+[Apache License 2.0](LICENSE).

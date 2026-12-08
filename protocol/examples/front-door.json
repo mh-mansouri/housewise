@@ -1,0 +1,147 @@
+{
+  "description": {
+    "@context": [
+      "https://www.w3.org/2022/wot/td/v1.1",
+      {
+        "mqv": "https://w3c.github.io/wot-binding-templates/ontology/mqtt#",
+        "housewise": "https://housewise.dev/ns#"
+      }
+    ],
+    "@type": "Thing",
+    "id": "urn:housewise:dev:front-door",
+    "title": "Front door sensor",
+    "description": "Reed switch on an ESP32 in deep sleep; wakes when the door moves.",
+    "housewise:protocol": "0.1",
+    "housewise:hardware": "esp32",
+    "housewise:firmware": "0.1.0",
+    "housewise:heartbeat_s": 3600,
+    "securityDefinitions": {
+      "basic_sc": {
+        "scheme": "basic",
+        "in": "auto",
+        "description": "MQTT username and password, over TLS"
+      }
+    },
+    "security": "basic_sc",
+    "properties": {
+      "open": {
+        "title": "Door is open",
+        "type": "boolean",
+        "readOnly": true,
+        "observable": true,
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": [
+              "readproperty",
+              "observeproperty"
+            ],
+            "mqv:filter": "housewise/v0/dev/front-door/prop/open",
+            "mqv:retain": true,
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      },
+      "battery": {
+        "title": "Battery",
+        "type": "integer",
+        "unit": "%",
+        "minimum": 0,
+        "maximum": 100,
+        "readOnly": true,
+        "observable": true,
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": [
+              "readproperty",
+              "observeproperty"
+            ],
+            "mqv:filter": "housewise/v0/dev/front-door/prop/battery",
+            "mqv:retain": true,
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      }
+    },
+    "events": {
+      "error": {
+        "title": "Error",
+        "forms": [
+          {
+            "href": "mqtts://housewise-hub.local:8883",
+            "op": "subscribeevent",
+            "mqv:filter": "housewise/v0/dev/front-door/event/error",
+            "mqv:qos": "1",
+            "contentType": "application/json"
+          }
+        ]
+      }
+    }
+  },
+  "messages": [
+    {
+      "topic": "housewise/v0/dev/front-door/avail",
+      "payload": "online"
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/prop/open",
+      "payload": true
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/prop/open",
+      "payload": false
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/prop/battery",
+      "payload": 87
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/hb",
+      "payload": {
+        "uptime_s": 3600,
+        "fw": "0.1.0",
+        "battery_pct": 87
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/ota",
+      "payload": {
+        "id": "ota-0001",
+        "version": "0.2.0",
+        "url": "http://housewise-hub.local:8080/fw/front-door-0.2.0.bin",
+        "sha256": "9f2b5c8e1d4a7b3c6e0f9a2d5b8c1e4f7a0d3b6c9e2f5a8b1d4c7e0f3a6b9c2d",
+        "size": 912384
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/ota/status",
+      "payload": {
+        "id": "ota-0001",
+        "state": "downloading",
+        "progress": 40
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/ota/status",
+      "payload": {
+        "id": "ota-0001",
+        "state": "done",
+        "version": "0.2.0"
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/event/error",
+      "payload": {
+        "message": "Sensor did not answer",
+        "code": "sensor_timeout"
+      }
+    },
+    {
+      "topic": "housewise/v0/dev/front-door/avail",
+      "payload": "offline"
+    }
+  ]
+}
