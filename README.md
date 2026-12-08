@@ -1,8 +1,11 @@
 # Housewise
 
-**A smart home that AI can program and run, and that keeps working with no AI and no internet.**
+**Say it. Your home codes it.**
 
-You describe a device in plain words; an AI writes its config or firmware, a build-and-test loop
+Housewise is a smart home with its own AI. It lives on your hub, works offline, and plain code checks
+everything it does.
+
+You describe a device in plain words; the AI on your hub writes its config or firmware, a build-and-test loop
 checks it, and after your OK it is updated over the air. A second AI runs the home day to day, but
 plain code checks every action it proposes, and the home keeps running on your own network when the
 internet is down.
