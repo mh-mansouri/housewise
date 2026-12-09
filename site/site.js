@@ -20,6 +20,19 @@
   function navColour() { nav.classList.toggle("light", window.scrollY > hero.offsetHeight - 70); }
   window.addEventListener("scroll", navColour, { passive: true }); navColour();
 
+  // Menu (☰): open/close, close on a link, outside click or Escape
+  var toggle = document.querySelector(".nav-toggle"), panel = document.getElementById("menuPanel");
+  if (toggle && panel) {
+    var setOpen = function (open) {
+      panel.hidden = !open; toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    };
+    toggle.addEventListener("click", function (e) { e.stopPropagation(); setOpen(panel.hidden); });
+    panel.addEventListener("click", function (e) { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); } });
+  }
+
   // Count-up numbers
   function countUp(el) {
     var to = +el.getAttribute("data-to"); if (!to || calm) return;

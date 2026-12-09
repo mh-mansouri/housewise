@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://housewise.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2d5c'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='19' r='2.4' fill='%23f4b942'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 <script>document.documentElement.className = "js";</script>
 </head>
 <body>
@@ -28,6 +28,30 @@
       <a href="#how">How it works</a><a href="#safe">Safety</a><a href="#videos">Videos</a><a href="#road">Roadmap</a>
     </div>
     <a class="btn small ghost-dark" href="https://github.com/mh-mansouri/housewise">GitHub</a>
+    <div class="menu">
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-panel" id="menuPanel" hidden>
+        <a href="#how">How it works</a><a href="#safe">Built to be safe</a><a href="#videos">Videos</a><a href="#road">Roadmap</a><a href="#open">What is open</a><a href="#sister">Sister project</a>
+        <p class="nav-label">Housewise on GitHub</p>
+        <div class="nav-row">
+          <a href="https://github.com/mh-mansouri/housewise" target="_blank" rel="noopener">Repo ↗</a>
+          <a href="https://github.com/mh-mansouri/housewise/blob/main/docs/vision.md" target="_blank" rel="noopener">Vision ↗</a>
+          <a href="https://github.com/mh-mansouri/housewise/tree/main/protocol" target="_blank" rel="noopener">Protocol ↗</a>
+          <a href="https://github.com/mh-mansouri/housewise/tree/main/demos" target="_blank" rel="noopener">Demos ↗</a>
+        </div>
+        <p class="nav-label">Sister project: IoT Mentor</p>
+        <div class="nav-row">
+          <a href="https://iotmentor.dev" target="_blank" rel="noopener">Website ↗</a>
+          <a href="https://github.com/mh-mansouri/embedded-iot-mentor" target="_blank" rel="noopener">GitHub repo ↗</a>
+        </div>
+        <p class="nav-label">Follow</p>
+        <div class="nav-row">
+          <a href="https://www.youtube.com/@iotmentor" target="_blank" rel="noopener">YouTube ↗</a>
+        </div>
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -141,12 +165,27 @@
     <p class="more">Read the full <a href="https://github.com/mh-mansouri/housewise/blob/main/docs/vision.md">vision and roadmap</a>.</p>
   </section>
 
-  <section class="wrap">
+  <section id="open" class="wrap">
     <p class="kicker">Open core</p>
     <h2>What is open</h2>
     <div class="two">
       <div class="card reveal"><h3>Open, Apache-2.0</h3><p>Vision and roadmap, the device protocol and schemas, device firmware, device templates, sample tests, guides, and the code from the videos.</p></div>
       <div class="card reveal"><h3>Not open</h3><p>The AI models and their training data, the hub and the cloud service. The hosted dashboard, API and MCP server will be free to use.</p></div>
+    </div>
+  </section>
+
+  <section id="sister" class="wrap">
+    <p class="kicker">Sister project</p>
+    <div class="sister reveal">
+      <div class="sisterlogo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></div>
+      <div class="sistertext">
+        <h2>IoT Mentor</h2>
+        <p>Learn electronics and IoT by building, with a free AI mentor. It picks the board, gives a cost and time range, and plans the build step by step. Its mentor skill is open source (MIT), and Housewise videos come out on its channel.</p>
+      </div>
+      <div class="sisterlinks">
+        <a class="btn plum" href="https://iotmentor.dev">Visit iotmentor.dev</a>
+        <a class="btn ghost-dark" href="https://github.com/mh-mansouri/embedded-iot-mentor">IoT Mentor on GitHub</a>
+      </div>
     </div>
   </section>
 
@@ -164,10 +203,14 @@
 
 <footer>
   <div class="wrap">
-    Housewise · <a href="https://github.com/mh-mansouri/housewise">GitHub</a> · <a href="https://github.com/mh-mansouri/housewise/blob/main/LICENSE">Apache License 2.0</a> · A project from <a href="https://iotmentor.dev">IoT Mentor</a>
+    <div class="foot">
+      <div><b>Housewise</b><a href="https://github.com/mh-mansouri/housewise">GitHub repo</a><a href="https://github.com/mh-mansouri/housewise/blob/main/LICENSE">Apache License 2.0</a></div>
+      <div><b>Sister project</b><a href="https://iotmentor.dev">IoT Mentor website</a><a href="https://github.com/mh-mansouri/embedded-iot-mentor">IoT Mentor on GitHub</a></div>
+      <div><b>Follow</b><a href="https://www.youtube.com/@iotmentor">YouTube @iotmentor</a></div>
+    </div>
   </div>
 </footer>
 
-<script src="site.js?v=2" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>

@@ -178,3 +178,40 @@ footer { padding: 30px 0 44px; color: var(--muted); font-size: .95rem; }
   html { scroll-behavior: auto; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* menu (like iotmentor.dev: main links stay visible, the rest sits behind ☰) */
+.menu { position: relative; }
+.nav-toggle { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); background: transparent; color: #fff; cursor: pointer; transition: background .2s; }
+.nav-toggle:hover { background: rgba(255,255,255,.12); }
+nav.top.light .nav-toggle { border-color: var(--plum); color: var(--plum); }
+nav.top.light .nav-toggle:hover { background: var(--lilac); }
+.nav-panel { position: absolute; right: 0; top: 52px; width: 300px; max-height: calc(100vh - 80px); overflow: auto; padding: 10px; border-radius: 16px; background: #fff; color: var(--ink); box-shadow: 0 24px 60px rgba(29,10,26,.35); border: 1px solid var(--line); animation: drop .2s ease-out; }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } }
+.nav-panel > a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 600; }
+.nav-panel > a:hover { background: var(--lilac); color: var(--plum); }
+.nav-label { margin: 12px 12px 6px; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #b06a2a; }
+.nav-row { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 4px; }
+.nav-row a { padding: 6px 11px; border-radius: 999px; background: var(--lilac); color: var(--plum); text-decoration: none; font-size: .88rem; font-weight: 700; }
+.nav-row a:hover { background: var(--plum); color: #fff; }
+
+/* sister project */
+.sister { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 28px; border-radius: 20px; background: linear-gradient(135deg, #fff, var(--lilac)); border: 1px solid var(--line); }
+.sisterlogo { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg, #7433e8, #4c1d95); box-shadow: 0 10px 24px rgba(76,29,149,.3); }
+.sisterlogo svg { width: 36px; height: 36px; }
+.sistertext h2 { margin: 0 0 6px; font-size: 1.6rem; }
+.sistertext p { margin: 0; color: var(--muted); }
+.sisterlinks { display: flex; flex-direction: column; gap: 10px; }
+.btn.plum { background: var(--plum); color: #fff; text-align: center; }
+.sisterlinks .btn { text-align: center; }
+
+/* footer */
+.foot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.foot div { display: flex; flex-direction: column; gap: 4px; }
+.foot b { color: var(--ink); margin-bottom: 2px; }
+
+@media (max-width: 960px) {
+  .sister { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr; }
+  .nav-panel { width: min(300px, calc(100vw - 30px)); }
+}
+main section[id] { scroll-margin-top: 64px; }
