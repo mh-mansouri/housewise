@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Housewise: say it, your home codes it</title>
-<meta name="description" content="Housewise is an open smart home with its own AI. Describe a device in plain words; the AI on your hub writes its code, plain code checks every action, and it keeps working offline.">
+<meta name="description" content="Housewise is a smart home with its own AI. Describe a device in plain words; the AI on your hub writes its code, plain code checks every action, and it keeps working offline.">
 <meta property="og:title" content="Housewise: say it, your home codes it">
-<meta property="og:description" content="An open smart home with its own AI. It lives on your hub, works offline, and plain code checks everything it does.">
+<meta property="og:description" content="A smart home with its own AI. It lives on your hub, works offline, and plain code checks everything it does.">
 <meta property="og:url" content="https://housewise.dev/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://housewise.dev/og.png">
@@ -16,95 +16,147 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://housewise.dev/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2d5c'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='19' r='2.4' fill='%23f4b942'/%3E%3C/svg%3E">
-<style>
-  :root { --plum: #6b2d5c; --plum-dark: #4a1f40; --gold: #f4b942; --ink: #1f1a24; --muted: #5d5566; --bg: #fbf8fa; --card: #ffffff; --line: #e8dfe6; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
-  a { color: var(--plum); }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-  header { background: var(--plum); color: #fff; padding: 64px 0 56px; }
-  header .brand { font-weight: 700; letter-spacing: .02em; opacity: .85; margin: 0 0 18px; }
-  header h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.15; margin: 0 0 16px; }
-  header h1 span { color: var(--gold); }
-  header p { font-size: 1.15rem; max-width: 640px; margin: 0 0 28px; opacity: .95; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; margin: 0 10px 10px 0; }
-  .btn.main { background: var(--gold); color: var(--ink); }
-  .btn.alt { border: 2px solid rgba(255,255,255,.6); color: #fff; }
-  section { padding: 52px 0 8px; }
-  h2 { font-size: 1.6rem; margin: 0 0 18px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
-  .card h3 { margin: 0 0 6px; font-size: 1.1rem; color: var(--plum-dark); }
-  .card p { margin: 0; color: var(--muted); }
-  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 0; padding: 0; list-style: none; }
-  .flow li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: .95rem; }
-  .flow li.now { background: var(--plum); color: #fff; border-color: var(--plum); }
-  .flow li + li::before { content: "→ "; color: var(--muted); }
-  .flow li.now + li::before { color: var(--muted); }
-  table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { background: #f3ecf1; font-size: .95rem; }
-  tr:last-child td { border-bottom: 0; }
-  footer { margin-top: 56px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
-</style>
+<link rel="stylesheet" href="style.css?v=2">
+<script>document.documentElement.className = "js";</script>
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <p class="brand">HOUSEWISE</p>
-    <h1>Say it. <span>Your home codes it.</span></h1>
-    <p>Housewise is an open smart home with its own AI. It lives on your hub, works when the internet is down, and plain code checks everything it does.</p>
-    <a class="btn main" href="https://github.com/mh-mansouri/housewise">See it on GitHub</a>
-    <a class="btn alt" href="#videos">Watch the videos</a>
+<nav class="top" id="top">
+  <div class="wrap navrow">
+    <a class="logo" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#6b2d5c"/><path d="M7 16 16 8l9 8v9H7z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="19" r="2.4" fill="#f4b942"/></svg>Housewise</a>
+    <div class="links">
+      <a href="#how">How it works</a><a href="#safe">Safety</a><a href="#videos">Videos</a><a href="#road">Roadmap</a>
+    </div>
+    <a class="btn small ghost-dark" href="https://github.com/mh-mansouri/housewise">GitHub</a>
   </div>
+</nav>
+
+<header class="hero">
+  <div class="sky" aria-hidden="true"></div>
+  <div class="wrap herogrid">
+    <div class="herotext">
+      <p class="pill"><span class="dot"></span>Built in public · episode 1 premieres 20–21 Dec</p>
+      <h1>Say it.<br><span class="grad">Your home codes it.</span></h1>
+      <p class="lead">Housewise is a smart home with its own AI. You describe a device in plain words; the AI on your hub writes its code. It works offline, and plain code checks everything the AI does.</p>
+      <div class="ctas">
+        <a class="btn gold" href="#videos">Watch the videos</a>
+        <a class="btn ghost" href="https://github.com/mh-mansouri/housewise">See the code on GitHub</a>
+      </div>
+    </div>
+
+    <figure class="demo" aria-label="Example: a sentence becomes a checked action">
+      <div class="demohead"><span class="led"></span>Your hub · at home, offline<span class="tag">example</span></div>
+      <div class="step"><span class="lbl">You say</span><p class="say"><span id="say"></span><span class="caret"></span></p></div>
+      <div class="step"><span class="lbl">AI writes</span><pre class="code"><code id="code"></code></pre></div>
+      <div class="step"><span class="lbl">Code checks</span><ul class="checks" id="checks"></ul></div>
+      <div class="result" id="result">
+        <span class="ricon" id="ricon"></span><span class="rtext"><b id="rname"></b><span id="rstate"></span></span>
+      </div>
+      <div class="dots" id="dots"><i></i><i></i><i></i></div>
+      <figcaption>How it will work. The hub is being built now (phase 1).</figcaption>
+    </figure>
+  </div>
+  <a class="scrollcue" href="#how" aria-label="Scroll down"><span></span></a>
 </header>
 
-<main class="wrap">
+<main>
 
-  <section>
-    <h2>How it works</h2>
-    <div class="grid">
-      <div class="card"><h3>Device Programmer</h3><p>You describe a device in plain words. The AI on your hub writes its config or firmware, a build-and-test loop checks it, and after your OK it is updated over the air.</p></div>
-      <div class="card"><h3>Home Manager</h3><p>A second AI runs the home day to day. It proposes; plain code checks each action against the device's description, then acts.</p></div>
-      <div class="card"><h3>Hub</h3><p>A Raspberry Pi on your network holds the device list, rules and updates. Rules and controls keep running with no AI and no internet.</p></div>
+  <section id="how" class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Two small AIs on your hub. One rule: <span class="hl">code checks everything.</span></h2>
+    <div class="flow">
+      <div class="card reveal">
+        <div class="num">1</div>
+        <h3>Device Programmer</h3>
+        <p>Describe a device in plain words. The AI writes its config or firmware, a build-and-test loop checks it, and after your OK it is updated over the air.</p>
+      </div>
+      <div class="arrow reveal" aria-hidden="true"></div>
+      <div class="card reveal">
+        <div class="num">2</div>
+        <h3>Home Manager</h3>
+        <p>A second AI runs the home day to day. It only proposes; code checks each action against the device's description, then acts.</p>
+      </div>
+      <div class="arrow reveal" aria-hidden="true"></div>
+      <div class="card reveal">
+        <div class="num">3</div>
+        <h3>Hub</h3>
+        <p>A Raspberry Pi on your network keeps the devices, rules and updates. Rules and controls keep running with no AI and no internet.</p>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>Built to be safe</h2>
-    <table>
-      <tr><th>Rule</th><th>What it means</th></tr>
-      <tr><td>The AI lives at home</td><td>Both models run on your hub, offline. Your data stays home by default.</td></tr>
-      <tr><td>The AI is never in the live control loop</td><td>The AI proposes, code checks, code acts.</td></tr>
-      <tr><td>Risky actions ask you</td><td>Heat, locks, doors and anything on mains need your yes, every time.</td></tr>
-      <tr><td>No firmware without your OK</td><td>Every device update waits for your approval.</td></tr>
-      <tr><td>An open protocol</td><td>Any device that speaks the <a href="https://github.com/mh-mansouri/housewise/tree/main/protocol">Housewise protocol</a> can join, whoever built it.</td></tr>
-    </table>
-  </section>
-
-  <section id="videos">
-    <h2>Built in public, one video per step</h2>
-    <div class="grid">
-      <div class="card"><h3>F1: Why Python and C++?</h3><p>The plan, and a small AI in ten lines. Premieres Monday 21 Dec 2026 (English) and Sunday 20 Dec (Persian), with subtitles.<br><a href="https://youtu.be/PvPaIPzfx_0">Watch on YouTube</a> · <a href="https://github.com/mh-mansouri/housewise/tree/main/demos/f1-ten-lines">Code</a></p></div>
-      <div class="card"><h3>F2: What 0.6 billion parameters really means</h3><p>We load a small model, count every parameter, and work out the memory it needs at 16, 8 and 4 bits. Coming early January 2027.<br><a href="https://github.com/mh-mansouri/housewise/tree/main/demos/f2-count-parameters">Code</a></p></div>
-      <div class="card"><h3>The channel</h3><p>All episodes, in English and Persian, are on the IoT Mentor channel.<br><a href="https://www.youtube.com/@iotmentor">youtube.com/@iotmentor</a></p></div>
+  <section class="band stats">
+    <div class="wrap statgrid">
+      <div class="stat reveal"><b class="count" data-to="596049920">596,049,920</b><span>parameters in the small AI model we start with, each one counted (episode 2)</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="512">512</span> KB</b><span>of memory on an ESP32-S3 board, so the AI lives on the hub, not on the board</span></div>
+      <div class="stat reveal"><b class="count" data-to="0">0</b><span>internet needed for your rules and controls at home: that is the design</span></div>
     </div>
   </section>
 
-  <section>
+  <section id="safe" class="wrap">
+    <p class="kicker">Built to be safe</p>
+    <h2>The AI proposes. <span class="hl">Code decides.</span></h2>
+    <div class="grid5">
+      <div class="rule reveal"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg><h3>The AI lives at home</h3><p>Both models run on your hub, offline. Your data stays home by default.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24"><path d="M4 12h5l3-6 3 12 3-6h2"/></svg><h3>Never in the live loop</h3><p>The AI proposes, code checks, code acts.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Risky actions ask you</h3><p>Heat, locks, doors and anything on mains need your yes, every time.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><h3>No firmware without your OK</h3><p>Every device update waits for your approval.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 11 7.6-3.8M8.2 13l7.6 3.8"/></svg><h3>An open protocol</h3><p>Any device that speaks the <a href="https://github.com/mh-mansouri/housewise/tree/main/protocol">Housewise protocol</a> can join.</p></div>
+    </div>
+  </section>
+
+  <section id="videos" class="band lilac">
+    <div class="wrap">
+      <p class="kicker">Built in public</p>
+      <h2>One video for every step</h2>
+      <div class="vgrid">
+        <a class="vcard reveal" href="https://youtu.be/PvPaIPzfx_0">
+          <span class="thumb"><img src="img/f1-en.jpg" alt="Episode 1 thumbnail: a 1.5 GB AI model file crushing a 512 KB board" width="640" height="360" loading="lazy"><span class="play"></span><span class="badge">Premiere 21 Dec</span></span>
+          <span class="vtext"><b>Ep. 1 · Why Python and C++?</b><span>The plan, and a small AI in ten lines. English (Mon 21 Dec) and Persian (Sun 20 Dec), with subtitles.</span></span>
+        </a>
+        <a class="vcard reveal" href="https://github.com/mh-mansouri/housewise/tree/main/demos/f2-count-parameters">
+          <span class="thumb soon"><span class="soonart"><b>0.6 B</b><i>Will it fit?</i></span><span class="badge">4 Jan 2027</span></span>
+          <span class="vtext"><b>Ep. 2 · What 0.6 billion parameters really means</b><span>We load a small model, count every parameter, and work out its memory at 16, 8 and 4 bits. The code is already up.</span></span>
+        </a>
+        <a class="vcard reveal" href="https://www.youtube.com/@iotmentor">
+          <span class="thumb chan"><span class="chanart"><svg viewBox="0 0 24 24"><path d="M10 8.5v7l6-3.5z"/></svg>@iotmentor</span></span>
+          <span class="vtext"><b>All episodes</b><span>In English and Persian, on the IoT Mentor YouTube channel.</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="road" class="wrap">
+    <p class="kicker">Roadmap</p>
     <h2>Where we are</h2>
-    <ul class="flow">
-      <li class="now">P0 Setup</li><li>P1 Working home, no AI</li><li>P2 Device Programmer</li><li>P3 Home Manager, offline</li><li>P4 Fine-tuning</li><li>P5 Free public product</li><li>P6 Community</li>
-    </ul>
-    <p>Read the full <a href="https://github.com/mh-mansouri/housewise/blob/main/docs/vision.md">vision and roadmap</a>.</p>
+    <ol class="road reveal">
+      <li class="now"><b>P0</b><span>Setup</span><em>We are here</em></li>
+      <li><b>P1</b><span>Working home, no AI</span></li>
+      <li><b>P2</b><span>Device Programmer</span></li>
+      <li><b>P3</b><span>Home Manager, offline</span></li>
+      <li><b>P4</b><span>Fine-tuning</span></li>
+      <li><b>P5</b><span>Free public product</span></li>
+      <li><b>P6</b><span>Community</span></li>
+    </ol>
+    <p class="more">Read the full <a href="https://github.com/mh-mansouri/housewise/blob/main/docs/vision.md">vision and roadmap</a>.</p>
   </section>
 
-  <section>
-    <h2>Open core</h2>
-    <div class="grid">
-      <div class="card"><h3>Open (Apache-2.0)</h3><p>Vision and roadmap, device protocol and schemas, device firmware, device templates, sample tests, guides, and the code from the videos.</p></div>
-      <div class="card"><h3>Not open</h3><p>The AI models and their training data, the hub and the cloud service. The hosted dashboard, API and MCP server will be free to use.</p></div>
+  <section class="wrap">
+    <p class="kicker">Open core</p>
+    <h2>What is open</h2>
+    <div class="two">
+      <div class="card reveal"><h3>Open, Apache-2.0</h3><p>Vision and roadmap, the device protocol and schemas, device firmware, device templates, sample tests, guides, and the code from the videos.</p></div>
+      <div class="card reveal"><h3>Not open</h3><p>The AI models and their training data, the hub and the cloud service. The hosted dashboard, API and MCP server will be free to use.</p></div>
+    </div>
+  </section>
+
+  <section class="band cta">
+    <div class="wrap ctarow">
+      <div><h2>Follow the build</h2><p>New episodes, code and devices as they land.</p></div>
+      <div class="ctas">
+        <a class="btn gold" href="https://www.youtube.com/@iotmentor">Subscribe on YouTube</a>
+        <a class="btn ghost" href="https://github.com/mh-mansouri/housewise">Star on GitHub</a>
+      </div>
     </div>
   </section>
 
@@ -116,5 +168,6 @@
   </div>
 </footer>
 
+<script src="site.js?v=2" defer></script>
 </body>
 </html>
