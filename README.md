@@ -19,7 +19,7 @@ code from the videos.
 |---|---|---|
 | [`docs/vision.md`](docs/vision.md) | The idea, the principles, the roadmap | v1 |
 | [`protocol/`](protocol/) | How devices talk to the hub: MQTT topics + JSON Schemas, based on W3C WoT Thing Description 1.1 | v0.1 draft |
-| [`demos/`](demos/) | Code from the videos: [a small AI in ten lines](demos/f1-ten-lines/), [count a model's parameters](demos/f2-count-parameters/), [cut a sentence into tokens](demos/s1-tokens/) | F1, F2, S1 ready |
+| [`demos/`](demos/) | Code from the videos: [a small AI in ten lines](demos/f1-ten-lines/), [count a model's parameters](demos/f2-count-parameters/), [cut a sentence into tokens](demos/s1-tokens/), [the words closest to a word](demos/s2-vectors/), [turn the knobs: temperature, top-p, context](demos/f3-knobs/) | F1, F2, F3, S1, S2 ready |
 | [`site/`](site/) | The one-page site at [housewise.dev](https://housewise.dev) | v1 |
 | `firmware/`, `templates/` | ESP32 + Arduino Uno firmware, device templates | Coming in phase 1 |
 
