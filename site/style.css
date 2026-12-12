@@ -198,6 +198,8 @@ nav.top.light .nav-toggle:hover { background: var(--lilac); }
 .sister { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: 28px; border-radius: 20px; background: linear-gradient(135deg, #fff, var(--lilac)); border: 1px solid var(--line); }
 .sisterlogo { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; background: linear-gradient(135deg, #7433e8, #4c1d95); box-shadow: 0 10px 24px rgba(76,29,149,.3); }
 .sisterlogo svg { width: 36px; height: 36px; }
+.sisterlogo.kv { background: linear-gradient(135deg, #0f6b59, #0b4a3e); box-shadow: 0 10px 24px rgba(11,74,62,.3); }
+.sister + .sister { margin-top: 18px; }
 .sistertext h2 { margin: 0 0 6px; font-size: 1.6rem; }
 .sistertext p { margin: 0; color: var(--muted); }
 .sisterlinks { display: flex; flex-direction: column; gap: 10px; }
