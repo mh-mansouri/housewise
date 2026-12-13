@@ -23,9 +23,9 @@
 .guide table { width: 100%; border-collapse: collapse; font-size: .97rem; }
 .guide th, .guide td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid rgba(107,45,92,.18); }
 .guide .warn { border-left: 4px solid #f4b942; padding: 6px 0 6px 14px; }
-.guide .result { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.guide .result div { background: rgba(107,45,92,.07); border-radius: 12px; padding: 14px 16px; }
-.guide .result b { display: block; font-size: 1.8rem; color: #6b2d5c; }
+.guide .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.guide .times div { background: rgba(107,45,92,.07); border-radius: 12px; padding: 14px 16px; }
+.guide .times b { display: block; font-size: 1.8rem; color: #6b2d5c; }
 .guide .back { text-decoration: none; }
 .guide ol li { margin-bottom: 6px; }
 </style>
@@ -37,7 +37,7 @@
   <h1>Make your Raspberry Pi restart itself if it freezes</h1>
   <p class="lede">A home hub has to come back on its own. Raspberry Pi OS already arms the Pi's hardware watchdog. Four kernel settings cover the freezes it can miss. On our Pi 5 hub, after a forced crash, it was back on SSH by itself in about 20 seconds.</p>
 
-  <div class="result">
+  <div class="times">
     <div><b>~40 s</b>Raspberry Pi OS as it comes: the watchdog restarts the Pi after a crash</div>
     <div><b>~20 s</b>With the four lines below: the kernel restarts it after 10 seconds</div>
   </div>
