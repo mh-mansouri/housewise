@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your Raspberry Pi restart itself if it freezes · Housewise</title>
+<meta name="description" content="A home hub has to come back on its own. Raspberry Pi OS already arms the Pi's hardware watchdog; four kernel settings cover the freezes it can miss. Tested on a Pi 5: back in about 20 seconds after a forced crash.">
+<meta property="og:title" content="Make your Raspberry Pi restart itself if it freezes">
+<meta property="og:description" content="Four lines in one file, and a test that proves it. Tested on the Housewise Pi 5 hub.">
+<meta property="og:url" content="https://housewise.dev/guides/pi-restart-on-freeze.html">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://housewise.dev/og.png">
+<link rel="canonical" href="https://housewise.dev/guides/pi-restart-on-freeze.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2d5c'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='19' r='2.4' fill='%23f4b942'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=4">
+<style>
+.guide { max-width: 760px; margin: 0 auto; padding: 36px 22px 60px; }
+.guide h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 6px 0 16px; }
+.guide h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin: 40px 0 12px; }
+.guide .lede { font-size: 1.15rem; }
+.guide pre { background: #1f1330; color: #f6eefa; border-radius: 12px; padding: 14px 16px; overflow-x: auto; font: 15px/1.5 ui-monospace, Consolas, monospace; }
+.guide code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.guide table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid rgba(107,45,92,.18); }
+.guide .warn { border-left: 4px solid #f4b942; padding: 6px 0 6px 14px; }
+.guide .result { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.guide .result div { background: rgba(107,45,92,.07); border-radius: 12px; padding: 14px 16px; }
+.guide .result b { display: block; font-size: 1.8rem; color: #6b2d5c; }
+.guide .back { text-decoration: none; }
+.guide ol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main class="guide">
+  <a class="back" href="../">← Housewise</a>
+  <p class="kicker">Guide · Raspberry Pi · tested 13 Dec 2026</p>
+  <h1>Make your Raspberry Pi restart itself if it freezes</h1>
+  <p class="lede">A home hub has to come back on its own. Raspberry Pi OS already arms the Pi's hardware watchdog. Four kernel settings cover the freezes it can miss. On our Pi 5 hub, after a forced crash, it was back on SSH by itself in about 20 seconds.</p>
+
+  <div class="result">
+    <div><b>~40 s</b>Raspberry Pi OS as it comes: the watchdog restarts the Pi after a crash</div>
+    <div><b>~20 s</b>With the four lines below: the kernel restarts it after 10 seconds</div>
+  </div>
+
+  <h2>1. What is already on</h2>
+  <p>The Pi has a hardware watchdog: a timer on the chip that restarts the board unless something "pets" it in time. systemd's own default leaves it off, but Raspberry Pi OS ships a file that turns it on:</p>
+  <pre>/usr/lib/systemd/system.conf.d/40-rpi-enable-watchdog.conf
+RuntimeWatchdogSec=1m
+RebootWatchdogSec=2m</pre>
+  <p>So systemd pets the watchdog. If the whole system stops, systemd stops petting and the Pi restarts. Check it on your Pi:</p>
+  <pre>systemctl show -p RuntimeWatchdogUSec</pre>
+  <p><code>RuntimeWatchdogUSec=1min</code> means it is on.</p>
+
+  <h2>2. What it can miss</h2>
+  <p>After a kernel crash, Linux waits forever by default (<code>kernel.panic = 0</code>). On our Pi the watchdog still caught that. But a freeze where only some programs hang, for example on a stuck SD card, can leave systemd running and petting the watchdog. Then nothing restarts the Pi.</p>
+
+  <h2>3. The four lines</h2>
+  <p>Make one file:</p>
+  <pre>sudo nano /etc/sysctl.d/90-restart-on-freeze.conf</pre>
+  <p>Put this in it and save:</p>
+  <pre>kernel.panic = 10
+kernel.panic_on_oops = 1
+kernel.hung_task_panic = 1
+kernel.hung_task_timeout_secs = 240</pre>
+  <table>
+    <thead><tr><th>Line</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>kernel.panic = 10</code></td><td>After a crash, restart in 10 seconds instead of waiting forever.</td></tr>
+      <tr><td><code>kernel.panic_on_oops = 1</code></td><td>A serious kernel error counts as a crash, so it restarts too.</td></tr>
+      <tr><td><code>kernel.hung_task_panic = 1</code></td><td>A program stuck waiting too long counts as a crash.</td></tr>
+      <tr><td><code>kernel.hung_task_timeout_secs = 240</code></td><td>"Too long" is 4 minutes. If your Pi restarts during big updates on a slow card, raise it.</td></tr>
+    </tbody>
+  </table>
+  <p>Load the file now (it also loads at every start), then check one value:</p>
+  <pre>sudo systemctl restart systemd-sysctl
+cat /proc/sys/kernel/panic</pre>
+  <p>It should print <code>10</code>.</p>
+
+  <h2>4. Test it</h2>
+  <p class="warn"><b>This crashes the Pi on purpose.</b> Save your work and close other programs first. Run it on your own test Pi, not on a hub someone relies on.</p>
+  <pre>sudo sync
+echo c | sudo tee /proc/sysrq-trigger</pre>
+  <p>The SSH window freezes. Wait a minute and connect again, then:</p>
+  <pre>uptime</pre>
+  <p>A few seconds of uptime means the Pi restarted by itself. Writing to <code>/proc/sysrq-trigger</code> works for an admin even when the SysRq keyboard keys are off.</p>
+
+  <h2>What this does not fix</h2>
+  <p>A watchdog cannot help when the power goes off. Use a good power supply and keep the cable seated.</p>
+
+  <h2>Sources</h2>
+  <ol>
+    <li>Linux kernel docs, sysctl: <a href="https://docs.kernel.org/admin-guide/sysctl/kernel.html#panic">panic</a>, <a href="https://docs.kernel.org/admin-guide/sysctl/kernel.html#panic-on-oops">panic_on_oops</a>, <a href="https://docs.kernel.org/admin-guide/sysctl/kernel.html#hung-task-panic">hung_task_panic</a>, <a href="https://docs.kernel.org/admin-guide/sysctl/kernel.html#hung-task-timeout-secs">hung_task_timeout_secs</a></li>
+    <li>systemd docs: <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html#RuntimeWatchdogSec=">RuntimeWatchdogSec= and RebootWatchdogSec=</a> (off by default in systemd itself)</li>
+    <li>Linux kernel docs: <a href="https://docs.kernel.org/admin-guide/sysrq.html">Magic SysRq key</a> (<code>c</code> = crash; <code>/proc/sysrq-trigger</code> is always allowed for an admin)</li>
+    <li>Our test: Raspberry Pi 5, Raspberry Pi OS Lite 64-bit (Trixie), kernel 6.18, 13 Dec 2026. Part of the Housewise hub build.</li>
+  </ol>
+  <p><a href="../">More about Housewise</a> · <a href="https://www.youtube.com/@iotmentor">Videos on YouTube</a> · <a href="https://github.com/mh-mansouri/housewise">GitHub</a></p>
+</main>
+</body>
+</html>
