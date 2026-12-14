@@ -15,5 +15,6 @@
   { "why": "property form points at the wrong topic", "device": "porch-light", "set": [["properties", "on", "forms", 0, "mqv:filter"], "housewise/v0/dev/porch-light/prop/off"] },
   { "why": "writable property (changes must go through actions)", "device": "porch-light", "set": [["properties", "on", "readOnly"], false] },
   { "why": "description without the error event", "device": "front-door", "drop": ["events", "error"] },
-  { "why": "device id with capital letters", "device": "front-door", "set": [["id"], "urn:housewise:dev:Front-Door"] }
+  { "why": "device id with capital letters", "device": "front-door", "set": [["id"], "urn:housewise:dev:Front-Door"] },
+  { "why": "roll-back report without the version it went back to", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/ota/status", "payload": { "id": "u7", "state": "rolled-back", "error": "no heartbeat within 120 s" } }
 ]

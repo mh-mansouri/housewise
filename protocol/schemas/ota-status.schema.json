@@ -6,12 +6,14 @@
   "required": ["id", "state"],
   "properties": {
     "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,40}$" },
-    "state": { "enum": ["downloading", "verifying", "rebooting", "done", "failed"] },
+    "state": { "enum": ["downloading", "verifying", "rebooting", "done", "failed", "rolled-back"] },
     "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
     "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
     "error": { "type": "string", "minLength": 1, "maxLength": 200 }
   },
-  "if": { "properties": { "state": { "const": "failed" } } },
-  "then": { "required": ["error"] },
+  "allOf": [
+    { "if": { "properties": { "state": { "const": "failed" } } }, "then": { "required": ["error"] } },
+    { "if": { "properties": { "state": { "const": "rolled-back" } } }, "then": { "required": ["version", "error"] } }
+  ],
   "additionalProperties": false
 }

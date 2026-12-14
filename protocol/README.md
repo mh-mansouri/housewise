@@ -28,7 +28,7 @@ Every topic starts with `housewise/v0/dev/{device}/`. `{device}` is the device i
 | `event/{event}` | device → hub | The event's data | no | 1 | The event's `data` in the description |
 | `hb` | device → hub | Heartbeat: uptime, firmware, signal | no | 0 | [heartbeat](schemas/heartbeat.schema.json) |
 | `ota` | hub → device | OTA request: version, URL, SHA-256, size | no | 1 | [ota-request](schemas/ota-request.schema.json) |
-| `ota/status` | device → hub | OTA progress or failure | no | 1 | [ota-status](schemas/ota-status.schema.json) |
+| `ota/status` | device → hub | OTA progress, failure or roll-back | no | 1 | [ota-status](schemas/ota-status.schema.json) |
 
 The description is the schema for its own device: the hub checks each `prop` value and each `act`
 input against it, so a device never needs a new schema file.
@@ -41,6 +41,8 @@ input against it, so a device never needs a new schema file.
 | Each action states `"housewise:risky": true` or `false`; heat, locks, doors and anything on mains are `true` | The hub asks the user before it sends a risky action |
 | The hub sends `ota` only after the user's OK for that device | No firmware reaches a device without its owner's OK |
 | The device checks the SHA-256 before it switches to new firmware; on a mismatch it reports `failed` and keeps the old firmware | A broken download never bricks a device |
+| New firmware must prove itself: after its first boot it reconnects to the broker and sends a heartbeat within 120 s, and only then marks itself valid; if it crashes, loses power or cannot reach the broker first, the board boots the old firmware again by itself ([ESP-IDF app rollback](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/ota.html), `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`) and reports `rolled-back` | A firmware that starts but does not work undoes itself, with no one at the board |
+| The hub updates one device first and waits until it reports `done` and has sent heartbeats with the new version for 10 minutes; only then does it offer the update to the next device of the same kind | One bad build reaches one device, not the whole home |
 | Each device logs in with its own MQTT username and password, over TLS | One leaked password exposes one device, not the home |
 | The broker lets a device publish only to its own `desc`, `avail`, `prop/+`, `event/+`, `hb`, `ota/status`, and subscribe only to its own `act/+` and `ota` | A device can't speak for another device |
 | Heartbeat every `housewise:heartbeat_s` seconds (default 60); battery devices send one on each wake | The hub can tell "quiet" from "gone" |
