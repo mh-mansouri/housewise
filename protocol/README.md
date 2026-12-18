@@ -83,6 +83,13 @@ A valid WoT Thing Description 1.1, plus these rules ([full schema](schemas/descr
 Examples: [porch light](examples/porch-light.json), [temperature sensor](examples/living-room-temp.json),
 [door sensor](examples/front-door.json).
 
+## A board with no network
+
+A board without Wi-Fi (an Arduino Uno) can join through a serial bridge on the service point. The board sends the same
+messages as text lines over USB, `<topic after the prefix> <JSON>`; the bridge checks them, owns the MQTT login and the last
+will, and passes checked `act/` commands back. The hub sees a normal device. Details and code:
+[`firmware/uno-serial/`](../firmware/uno-serial/).
+
 ## Check it
 
 ```

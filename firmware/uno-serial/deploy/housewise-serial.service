@@ -1,0 +1,22 @@
+# Serial bridge for one board on a USB cable, as a service on the service point (a Raspberry Pi). See ../README.md.
+[Unit]
+Description=Housewise serial bridge (a board on a USB cable joins the home)
+After=network-online.target mosquitto.service
+
+[Service]
+User=housewise
+# the group that may open /dev/ttyACM0 and /dev/ttyUSB0
+SupplementaryGroups=dialout
+# HW_MQTT_USER (= the board's name, e.g. uno-desk) and HW_MQTT_PASS: the board's own broker login
+EnvironmentFile=/etc/housewise/uno.env
+Environment=HOUSEWISE_PROTOCOL=/opt/housewise/housewise/protocol
+ExecStart=/opt/housewise/serial/.venv/bin/python /opt/housewise/housewise/firmware/uno-serial/bridge/serial_bridge.py --mqtt localhost:1883
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

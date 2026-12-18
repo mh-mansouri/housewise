@@ -21,7 +21,8 @@ code from the videos.
 | [`protocol/`](protocol/) | How devices talk to the hub: MQTT topics + JSON Schemas, based on W3C WoT Thing Description 1.1 | v0.1 draft |
 | [`demos/`](demos/) | Code from the videos: [a small AI in ten lines](demos/f1-ten-lines/), [count a model's parameters](demos/f2-count-parameters/), [cut a sentence into tokens](demos/s1-tokens/), [the words closest to a word](demos/s2-vectors/), [turn the knobs: temperature, top-p, context](demos/f3-knobs/) | F1, F2, F3, S1, S2 ready |
 | [`site/`](site/) | The one-page site at [housewise.dev](https://housewise.dev) | v1 |
-| [`firmware/`](firmware/) | ESP32-S3 sample device: chip temperature, LED, OTA updates that roll back by themselves | First build, 15 Dec 2026; board test next |
+| [`firmware/`](firmware/) | ESP32-S3 sample device: chip temperature, LED, OTA updates that roll back by themselves | Tested on a real board, 15 Dec 2026 |
+| [`firmware/uno-serial/`](firmware/uno-serial/) | Arduino Uno over USB: temperature, humidity, LED; a bridge program joins it to the home like a Wi-Fi board | Built and tested with a pretend board, 18 Dec 2026; real board next |
 | `templates/` | Arduino Uno bridge, device templates | Coming in phase 1 |
 
 ## Open core
