@@ -18,6 +18,7 @@ flowchart LR
 | `bridge/serial_bridge.py` | The bridge: finds the board, checks every line against the board's own description, publishes it, passes commands back |
 | `test/test_bridge.py` | 9 tests with a pretend board and a pretend broker, no cable needed |
 | `deploy/housewise-serial.service` | Runs the bridge by itself on a Raspberry Pi |
+| `deploy/install_pi.sh` | Puts the bridge on a Raspberry Pi that already runs the broker, with the board's own login; the first lines say how |
 
 ## Build it
 
