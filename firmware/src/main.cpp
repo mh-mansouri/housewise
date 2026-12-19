@@ -29,6 +29,9 @@
 #endif
 
 static const uint32_t PROVE_WITHIN_MS = 120000;  // decision 0007
+#ifdef HW_DOOR_PIN
+static const uint32_t DOOR_STEADY_MS = 50;  // a contact chatters when it moves: the new state must hold this long
+#endif
 static const char *ACTIONS[] = {"turn_on", "turn_off", "toggle"};
 
 static String base;                       // housewise/v0/dev/<id>/
@@ -92,6 +95,39 @@ static void setLed(bool on) {
   pub("prop/on", on ? "true" : "false", true);
 }
 
+#ifdef HW_DOOR_PIN
+// The contact sits between the pin and GND, with the chip's own pull-up: closed (door shut) reads LOW.
+// Open door, loose plug and cut wire all read HIGH, so a broken sensor says "open", never "shut".
+static bool doorOpen = false;
+
+static void sendDoor() { pub("prop/open", doorOpen ? "true" : "false", true); }
+
+static void startDoor() {
+  pinMode(HW_DOOR_PIN, INPUT_PULLUP);
+  delay(5);  // the pull-up needs a moment to lift the wire
+  doorOpen = digitalRead(HW_DOOR_PIN) == HIGH;
+}
+
+static void checkDoor() {
+  static bool last = doorOpen;
+  static uint32_t since = 0;
+#ifdef HW_TEST_DOOR_S  // test build: nothing wired; the pin's own pull-down and pull-up play the door
+  bool shut = (millis() / (HW_TEST_DOOR_S * 1000UL)) % 2 == 0;
+  pinMode(HW_DOOR_PIN, shut ? INPUT_PULLDOWN : INPUT_PULLUP);
+  delay(1);
+#endif
+  bool now = digitalRead(HW_DOOR_PIN) == HIGH;
+  if (now != last) {
+    last = now;
+    since = millis();
+  } else if (now != doorOpen && millis() - since >= DOOR_STEADY_MS) {
+    doorOpen = now;
+    Serial.printf("Door: %s\n", doorOpen ? "open" : "shut");
+    if (connected) sendDoor();  // not connected: onConnected() sends the state of that moment
+  }
+}
+#endif
+
 static void sendTemperature() {
   float c = temperatureRead();  // the chip's own sensor
   if (isnan(c)) {
@@ -109,6 +145,11 @@ static bool sendHeartbeat() {
 
 static String description(const String &href) {
   String d(DESC_TEMPLATE);
+#ifdef HW_DOOR_PIN
+  d.replace("{{door}}", DESC_DOOR);  // first: the block has {{id}} and {{href}} of its own
+#else
+  d.replace("{{door}}", "");
+#endif
   d.replace("{{id}}", HW_DEVICE_ID);
   d.replace("{{title}}", HW_DEVICE_TITLE);
   d.replace("{{hardware}}", HW_HARDWARE);
@@ -319,6 +360,9 @@ static void onConnected() {
   pub("desc", description(href()), true);
   setLed(ledOn);
   sendTemperature();
+#ifdef HW_DOOR_PIN
+  sendDoor();
+#endif
   esp_mqtt_client_subscribe(mqtt, (base + "act/+").c_str(), 1);
   esp_mqtt_client_subscribe(mqtt, (base + "ota").c_str(), 1);
   if (sendHeartbeat()) {
@@ -361,6 +405,9 @@ void setup() {
   lock = xSemaphoreCreateMutex();
   prefs.begin("housewise", false);
   neopixelWrite(HW_LED_PIN, 0, 0, 0);
+#ifdef HW_DOOR_PIN
+  startDoor();
+#endif
 
   esp_ota_img_states_t state;
   const esp_partition_t *running = esp_ota_get_running_partition();
@@ -403,6 +450,9 @@ void loop() {
     handleAction(action.substring(0, nl), action.substring(nl + 1));
   }
   if (ota.length()) runOta(ota);
+#ifdef HW_DOOR_PIN
+  checkDoor();
+#endif
   if (connected && millis() - lastHb >= HW_HEARTBEAT_S * 1000UL) {
     sendHeartbeat();
     lastHb = millis();

@@ -21,6 +21,24 @@ Built for the Waveshare ESP32-S3-Zero (its on-board RGB LED is on GPIO 21); no w
 3. Plug the board in by USB and run `pio run -e esp32-s3-zero -t upload`, then `pio device monitor` for the log.
    If the board is not found, hold BOOT while you plug it in.
 
+## Door sensor
+
+The same firmware with a magnet contact (reed switch) on the door; the hub gets one more value, `open`. A contact that
+is **closed while the magnet is near** (often sold as "NC"), two wires, no resistor, only the board's own 3.3 V:
+
+| Contact | Board |
+|---|---|
+| One wire (either one) | GPIO 4 |
+| The other wire | GND |
+
+1. Give the board its own id, title and broker login in `include/config.h`, e.g. `front-door`, "Front door".
+2. Flash it: `pio run -e door-sensor -t upload`. Another pin: change `HW_DOOR_PIN` in [platformio.ini](platformio.ini).
+3. Move the magnet to and from the contact: `open` turns `false` and `true`.
+
+The pin uses the chip's own pull-up, so an open door, a loose plug and a cut wire all read as "open", never as "shut".
+A new state must hold for 50 ms before it is sent, because a contact chatters when it moves. It shows a door's state; it
+is not a burglar alarm.
+
 On the broker the device logs in with its device id as user name, and the ACL lets it use only its own topics:
 
 ```
@@ -38,8 +56,11 @@ pattern read housewise/v0/dev/%u/ota
 
 | Test | Board needed | Command |
 |---|---|---|
-| The description and every message kind match `protocol/schemas` | No | `python firmware/test/check_description.py` |
+| The description (with and without the door) and every message kind match `protocol/schemas` | No | `python firmware/test/check_description.py` |
 | End to end: description, LED commands, a good OTA (0.2.0), a bad checksum, and a build that never connects rolling back by itself | Yes, on the hub's network | `pio run -e ota-good -e ota-never-connects`, then `python firmware/tools/ota_test.py --device <id>` |
+
+`door-pretend` in [platformio.ini](platformio.ini) is the door sensor with nothing wired to it: the pin's own pull-down and
+pull-up play a door that moves every 10 s, so the way from the pin to the hub can be tried on any board.
 
 The two `ota-*` builds in [platformio.ini](platformio.ini) exist only for that test: `ota-never-connects` never starts
 MQTT, so it can never prove itself and must roll back. Never put them on a device in a real home.

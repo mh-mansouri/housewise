@@ -16,12 +16,15 @@ import validate  # noqa: E402  (protocol/tools/validate.py)
 
 text = (HERE.parent / "src" / "description.h").read_text(encoding="utf-8")
 template = re.search(r'R"JSON\((.*)\)JSON"', text, re.S).group(1)
+door = re.search(r'R"DOOR\((.*)\)DOOR"', text, re.S).group(1)  # only in builds with a door contact
+BUFFER = 4096  # cfg.buffer_size in src/main.cpp: the description goes out in one message
 FILL = {"id": "desk-light", "title": "Desk light", "hardware": "esp32-s3-zero", "firmware": "0.1.0",
         "heartbeat_s": "60"}
 
 failed = 0
-for href in ("mqtt://housewise-hub.local:1883", "mqtts://housewise-hub.local:8883"):
-    t = template
+for build, href in [(b, h) for b in ("plain", "door") for h in ("mqtt://housewise-hub.local:1883",
+                                                                "mqtts://housewise-hub.local:8883")]:
+    t = template.replace("{{door}}", door if build == "door" else "")
     for k, v in dict(FILL, href=href).items():
         t = t.replace("{{%s}}" % k, v)
     left = re.findall(r"\{\{\w+\}\}", t)
@@ -38,11 +41,18 @@ for href in ("mqtt://housewise-hub.local:1883", "mqtts://housewise-hub.local:888
              ("ota/status", {"id": "ota-0001", "state": "failed", "error": "sha256 does not match"}),
              ("ota/status", {"id": "ota-0001", "state": "rolled-back", "version": "0.1.0",
                              "error": "0.2.0 did not reach the broker within 120 s"})]
+    if build == "door":
+        cases += [("prop/open", True), ("prop/open", False)]
     found = ["template: unfilled %s" % ", ".join(left)] if left else []
+    if ("open" in desc["properties"]) != (build == "door"):
+        found.append("the door property is in the wrong build")
+    if len(t.encode("utf-8")) > BUFFER - 100:
+        found.append("the description (%d bytes) does not fit the MQTT buffer" % len(t.encode("utf-8")))
     for topic, payload in cases:
         found += validate.check_message(desc, base + topic, payload)
     for f in found:
-        print("FAIL", href, f)
+        print("FAIL", build, href, f)
     failed += len(found)
-    print("%s %s: description + %d messages" % ("FAIL" if found else "ok  ", href, len(cases) - 1))
+    print("%s %s, %s: description (%d bytes) + %d messages" % ("FAIL" if found else "ok  ", build, href,
+                                                               len(t.encode("utf-8")), len(cases) - 1))
 sys.exit(1 if failed else 0)

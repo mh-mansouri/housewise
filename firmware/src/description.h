@@ -1,5 +1,6 @@
 // Device description (protocol v0.1, ../../protocol/README.md): a W3C WoT Thing Description 1.1 with the MQTT binding.
-// The firmware fills in {{id}}, {{title}}, {{hardware}}, {{firmware}}, {{heartbeat_s}} and {{href}} at start-up.
+// The firmware fills in {{id}}, {{title}}, {{hardware}}, {{firmware}}, {{heartbeat_s}} and {{href}} at start-up, and
+// {{door}}: DESC_DOOR in a build with a door contact (HW_DOOR_PIN), nothing in the others.
 // firmware/test/check_description.py checks this template against protocol/schemas on a PC, so keep it plain JSON.
 #pragma once
 
@@ -30,7 +31,7 @@ static const char DESC_TEMPLATE[] = R"JSON({
       "forms": [{"href": "{{href}}", "op": ["readproperty", "observeproperty"],
         "mqv:filter": "housewise/v0/dev/{{id}}/prop/on", "mqv:retain": true, "mqv:qos": "1",
         "contentType": "application/json"}]
-    }
+    }{{door}}
   },
   "actions": {
     "turn_on": {"title": "Turn the LED on", "housewise:risky": false,
@@ -49,3 +50,13 @@ static const char DESC_TEMPLATE[] = R"JSON({
         "mqv:qos": "1", "contentType": "application/json"}]}
   }
 })JSON";
+
+// The door contact as one more property. Unused in builds without one, so the linker leaves it out.
+static const char DESC_DOOR[] __attribute__((unused)) = R"DOOR(,
+    "open": {
+      "title": "Door is open", "type": "boolean", "readOnly": true, "observable": true,
+      "description": "Magnet contact on the door; a cut wire reads as open.",
+      "forms": [{"href": "{{href}}", "op": ["readproperty", "observeproperty"],
+        "mqv:filter": "housewise/v0/dev/{{id}}/prop/open", "mqv:retain": true, "mqv:qos": "1",
+        "contentType": "application/json"}]
+    })DOOR";
