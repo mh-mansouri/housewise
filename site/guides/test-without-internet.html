@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test your smart home with the internet off · Housewise</title>
+<meta name="description" content="Find out which parts of your smart home need the internet, without unplugging anything: block only the hub's way out, keep the home network, and let a timer undo it by itself. Tested on the Housewise Pi 5 hub with two real boards.">
+<meta property="og:title" content="Test your smart home with the internet off">
+<meta property="og:description" content="Six commands, a 5-minute timer that undoes itself, and what should keep working. Tested on the Housewise Pi 5 hub.">
+<meta property="og:url" content="https://housewise.dev/guides/test-without-internet">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://housewise.dev/og.png">
+<link rel="canonical" href="https://housewise.dev/guides/test-without-internet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2d5c'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='19' r='2.4' fill='%23f4b942'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=4">
+<style>
+.guide { max-width: 760px; margin: 0 auto; padding: 36px 22px 60px; }
+.guide h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 6px 0 16px; }
+.guide h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); margin: 40px 0 12px; }
+.guide .lede { font-size: 1.15rem; }
+.guide pre { background: #1f1330; color: #f6eefa; border-radius: 12px; padding: 14px 16px; overflow-x: auto; font: 15px/1.5 ui-monospace, Consolas, monospace; }
+.guide code { font-family: ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.guide table { width: 100%; border-collapse: collapse; font-size: .97rem; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 9px 8px; border-bottom: 1px solid rgba(107,45,92,.18); }
+.guide .warn { border-left: 4px solid #f4b942; padding: 6px 0 6px 14px; }
+.guide .times { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.guide .times div { background: rgba(107,45,92,.07); border-radius: 12px; padding: 14px 16px; }
+.guide .times b { display: block; font-size: 1.8rem; color: #6b2d5c; }
+.guide .back { text-decoration: none; }
+.guide ol li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main class="guide">
+  <a class="back" href="../">← Housewise</a>
+  <p class="kicker">Guide · Raspberry Pi · tested 21 Dec 2026</p>
+  <h1>Test your smart home with the internet off</h1>
+  <p class="lede">Which of your buttons still work when the internet goes down? Find out tonight, without unplugging anything. Block only the hub's way out to the internet, keep your home network on, and let a timer undo it by itself after 5 minutes. On our Pi 5 hub, with two real boards, nothing slowed down.</p>
+
+  <div class="times">
+    <div><b>~0.2 s</b>Wi-Fi board: button to new value, with or without the internet</div>
+    <div><b>~0.05 s</b>Arduino on the Pi's USB cable, with or without the internet</div>
+    <div><b>~0.25 s</b>A rule, "when this board changes, switch that one"</div>
+  </div>
+
+  <h2>1. Why block it this way</h2>
+  <p>Pulling the router's internet cable is the real test (step 5). It also cuts every phone and laptop in the house. The commands below cut only the hub, keep everything on your home network working, and can't leave the hub offline by mistake: a timer takes the block away even if you lose your connection to the Pi.</p>
+
+  <h2>2. Block the internet for 5 minutes</h2>
+  <p>On the Pi (over SSH is fine; it keeps working, because your PC is on the home network). Raspberry Pi OS has <code>nft</code> built in; it needs <code>sudo</code>.</p>
+  <pre>sudo nft add table inet hw_offline
+sudo nft add chain inet hw_offline out '{ type filter hook output priority 0; policy accept; }'
+sudo nft add rule inet hw_offline out oif lo accept
+sudo nft add rule inet hw_offline out ip daddr '{ 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 224.0.0.0/4, 255.255.255.255 }' accept
+sudo nft add rule inet hw_offline out ip6 daddr '{ fe80::/10, fc00::/7, ff00::/8 }' accept
+sudo nft add rule inet hw_offline out counter drop
+sudo systemd-run --unit=hw-offline-end --on-active=300 /usr/sbin/nft delete table inet hw_offline</pre>
+  <table>
+    <thead><tr><th>Line</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Lines 1–2</td><td>A table of our own, with one check on everything the Pi sends out. Your other firewall rules stay as they are.</td></tr>
+      <tr><td>Line 3</td><td>The Pi may still talk to itself (the hub, the dashboard, the message broker).</td></tr>
+      <tr><td>Lines 4–5</td><td>It may still talk to your home network: the private address ranges, plus the local "who is there" messages that <code>.local</code> names and Wi-Fi addresses use.</td></tr>
+      <tr><td>Line 6</td><td>Everything else, which is the internet, is dropped.</td></tr>
+      <tr><td>Line 7</td><td>In 300 seconds the whole table is deleted, by itself.</td></tr>
+    </tbody>
+  </table>
+  <p>Check that it works: the first line should give up after 6 seconds, the second should answer.</p>
+  <pre>curl -m 6 -I https://github.com
+ping -c 2 $(ip route | awk '/default/ {print $3; exit}')</pre>
+  <p>The second line finds your router's address by itself and pings it.</p>
+
+  <h2>3. Press everything</h2>
+  <ol>
+    <li>Open the dashboard from a phone or PC at home and reload it.</li>
+    <li>Press every button of every board, and watch the value come back.</li>
+    <li>Make each rule fire: open the door, cover the sensor, whatever starts it.</li>
+    <li>Ask your voice assistant something, if you have one.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Should keep working</th><th>Will stop, and that's fine</th></tr></thead>
+    <tbody>
+      <tr><td>The dashboard at home (nothing on our page comes from the internet)</td><td>Reaching the dashboard from away: the road in travels over your internet</td></tr>
+      <tr><td>Every board on Wi-Fi or a cable, and their buttons</td><td>Anything that asks a company's server: cloud voice assistants, weather, the app of a smart plug that only works through its maker's cloud</td></tr>
+      <tr><td>Rules ("when this, do that")</td><td>Updates, and the AI parts that run in the cloud</td></tr>
+      <tr><td>The clock, as long as the Pi has power</td><td>Setting the clock after a restart (step 6)</td></tr>
+    </tbody>
+  </table>
+  <p>Something in the left column stopped? Then that part depends on the internet. Write it down: that's what this test is for.</p>
+
+  <h2>4. Done early? Undo it now</h2>
+  <pre>sudo nft delete table inet hw_offline
+sudo systemctl stop hw-offline-end.timer</pre>
+  <p>If you let the 5 minutes run out, there is nothing to undo. <code>sudo nft list tables</code> no longer shows <code>hw_offline</code>.</p>
+
+  <h2>5. The real test: pull the cable</h2>
+  <p class="warn"><b>This cuts the internet for everyone in the house.</b> Tell them first, and keep the cable out for at most 5 minutes.</p>
+  <ol>
+    <li>Turn off mobile data on your phone, so it uses only the home Wi-Fi.</li>
+    <li>Pull the internet cable out of the router (the one that comes from the wall). The router's internet light goes off; the Wi-Fi stays on.</li>
+    <li>Do step 3 again.</li>
+    <li>Put the cable back.</li>
+  </ol>
+
+  <h2>6. The clock after a power cut</h2>
+  <p>The Pi sets its clock from the internet when it starts. While it has power it keeps counting by itself, but after a power cut with no internet it can start with the wrong time, and rules that run at a set time go wrong. Our Pi's clock reset after a power cut on 13 Dec. The Pi 5 has a clock chip with a connector for a small battery (the official one is rechargeable). Its charging is off by default: Raspberry Pi's own documentation shows the line that turns it on.</p>
+
+  <h2>Our test</h2>
+  <table>
+    <thead><tr><th>Measured, 3 runs each</th><th>Internet on</th><th>Internet blocked</th></tr></thead>
+    <tbody>
+      <tr><td>Wi-Fi board (ESP32-S3), button to new value</td><td>159 ms (64–159)</td><td>212 ms (149–213)</td></tr>
+      <tr><td>Arduino Uno on the Pi's USB</td><td>47 ms (47–47)</td><td>50 ms (44–50)</td></tr>
+      <tr><td>Rule: desk light on → Uno on</td><td>213 ms (163–220)</td><td>258 ms (165–264)</td></tr>
+      <tr><td>Dashboard page</td><td>served</td><td>served every time</td></tr>
+    </tbody>
+  </table>
+  <p>Middle value, then lowest to highest. The ranges overlap, so the internet made no difference. One rule run of the twelve missed once; we ran the same rule 20 more times and all 20 worked. The commands on this page were run again on the same Pi on 21 Dec with a 60-second timer: internet blocked, router and dashboard answering, the block gone by itself after the timer.</p>
+
+  <h2>Sources</h2>
+  <ol>
+    <li>nftables wiki: <a href="https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes">Quick reference, nftables in 10 minutes</a> (tables, chains, the output hook, rules)</li>
+    <li>systemd docs: <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd-run.html">systemd-run</a> (<code>--on-active=</code> runs a command once after a delay)</li>
+    <li>Private address ranges: <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918</a> (IPv4) and <a href="https://www.rfc-editor.org/rfc/rfc4193">RFC 4193</a> (IPv6)</li>
+    <li>Tailscale: <a href="https://tailscale.com/kb/1257/connection-types">connection types</a> (direct inside the home network, relayed over the internet from away)</li>
+    <li>Raspberry Pi documentation: <a href="https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/computers/raspberry-pi/rtc.adoc">Real Time Clock</a> ("Charging of the battery is disabled by default")</li>
+    <li>Our test: Raspberry Pi 5 8 GB, Raspberry Pi OS Lite 64-bit (Trixie), an ESP32-S3 on Wi-Fi and an Arduino Uno on USB, 21 Dec 2026. Part of the Housewise hub build.</li>
+  </ol>
+  <p><a href="../">More about Housewise</a> · <a href="pi-restart-on-freeze">Guide: Pi restarts itself if it freezes</a> · <a href="https://www.youtube.com/@iotmentor">Videos on YouTube</a> · <a href="https://github.com/mh-mansouri/housewise">GitHub</a> · <a href="../privacy">Privacy</a></p>
+</main>
+</body>
+</html>
