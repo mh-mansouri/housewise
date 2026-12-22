@@ -1,5 +1,7 @@
 # Cut a sentence into tokens
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mh-mansouri/housewise/blob/main/demos/s1-tokens/s1-tokens.ipynb) Run it in your browser, nothing to install.
+
 The demo from Supplementary video S1, "Tokens: how a model cuts up your sentence". It loads only the tokenizer of
 [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) and shows how a sentence becomes tokens: the pieces, and the
 number of each piece.

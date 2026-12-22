@@ -1,5 +1,7 @@
 # Find the words closest to a word
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mh-mansouri/housewise/blob/main/demos/s2-vectors/s2-vectors.ipynb) Run it in your browser, nothing to install.
+
 The demo from Supplementary video S2, "Token vectors: words as lists of numbers". It loads
 [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B), takes its word table (one row of 1,024 numbers for each of its
 151,936 token slots), and finds the rows that point most like the row of the word you give it.

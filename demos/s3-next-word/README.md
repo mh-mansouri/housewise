@@ -1,5 +1,7 @@
 # Watch an AI pick its next word
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mh-mansouri/housewise/blob/main/demos/s3-next-word/s3-next-word.ipynb) Run it in your browser, nothing to install.
+
 The demo from Supplementary video S3, "How the model picks the next word". It asks
 [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) a question and shows, for every token of the answer, the five best
 tokens with their scores and chances, until the "I'm done" token wins.

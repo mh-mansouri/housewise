@@ -1,5 +1,7 @@
 # A small AI in ten lines
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mh-mansouri/housewise/blob/main/demos/f1-ten-lines/f1-ten-lines.ipynb) Run it in your browser, nothing to install.
+
 The demo from Foundations video F1, "Why Python and C++". It asks a small AI model one question:
 
 > Turn off the porch light. Answer only in JSON: device, action.

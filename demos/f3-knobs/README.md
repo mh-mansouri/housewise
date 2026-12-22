@@ -1,5 +1,7 @@
 # Turn the knobs: temperature, top-p, context
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mh-mansouri/housewise/blob/main/demos/f3-knobs/f3-knobs.ipynb) Run it in your browser, nothing to install.
+
 The demo from Foundations video F3, "The knobs: temperature, top-p, context". It asks
 [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) one question and shows:
 

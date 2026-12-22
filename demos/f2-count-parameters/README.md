@@ -1,5 +1,7 @@
 # Count a model's parameters
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mh-mansouri/housewise/blob/main/demos/f2-count-parameters/f2-count-parameters.ipynb) Run it in your browser, nothing to install.
+
 The demo from Foundations video F2, "What 0.6 billion parameters really means". It loads
 [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B), cuts a sentence into tokens, counts every parameter, and works
 out how much memory the model needs at 16, 8 and 4 bits.

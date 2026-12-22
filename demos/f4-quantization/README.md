@@ -1,5 +1,7 @@
 # Make a model small: quantization, tested
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mh-mansouri/housewise/blob/main/demos/f4-quantization/f4-quantization.ipynb) Run it in your browser, nothing to install.
+
 The demo from Foundations video F4, "Making a model small: quantization". It takes
 [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) and shows:
 
