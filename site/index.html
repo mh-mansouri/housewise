@@ -18,6 +18,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2d5c'/%3E%3Cpath d='M7 16 16 8l9 8v9H7z' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='19' r='2.4' fill='%23f4b942'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=4">
 <script>document.documentElement.className = "js";</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [
+{"@type": "SoftwareSourceCode", "name": "Housewise", "url": "https://housewise.dev/", "description": "A smart home with its own AI. Describe a device in plain words; the AI on your hub writes its code, plain code checks every action, and it keeps working offline.", "codeRepository": "https://github.com/mh-mansouri/housewise", "license": "https://www.apache.org/licenses/LICENSE-2.0", "programmingLanguage": ["Python", "C++"], "runtimePlatform": ["Raspberry Pi", "ESP32"], "isAccessibleForFree": true, "inLanguage": ["en", "fa"]},
+{"@type": "FAQPage", "mainEntity": [
+{"@type": "Question", "name": "Is Housewise free?", "acceptedAnswer": {"@type": "Answer", "text": "The open parts (protocol, firmware, device templates, guides and the code from the videos) are free under Apache-2.0. The hosted dashboard, API and MCP server will be free to use."}},
+{"@type": "Question", "name": "What do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A Raspberry Pi as the hub on your home network, and small boards such as the ESP32-S3 for the devices. The hub is being built now (phase 1)."}},
+{"@type": "Question", "name": "Does it work without the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rules and controls run on the hub with no AI and no internet, and both AI models run on the hub, offline."}},
+{"@type": "Question", "name": "Which languages?", "acceptedAnswer": {"@type": "Answer", "text": "The videos are in English and Persian, with subtitles. Later, Karavoice will speak Persian to Housewise."}},
+{"@type": "Question", "name": "Where does my data go?", "acceptedAnswer": {"@type": "Answer", "text": "It stays in your home by default: the hub keeps the devices, rules and updates. Risky actions such as heat, locks and doors wait for your yes, every time."}}]}]}</script>
 </head>
 <body>
 
@@ -176,6 +184,18 @@
     <div class="two">
       <div class="card reveal"><h3>Open, Apache-2.0</h3><p>Vision and roadmap, the device protocol and schemas, device firmware, device templates, sample tests, guides, and the code from the videos.</p></div>
       <div class="card reveal"><h3>Not open</h3><p>The AI models and their training data, the hub and the cloud service. The hosted dashboard, API and MCP server will be free to use.</p></div>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap">
+    <p class="kicker">Questions</p>
+    <h2>Short answers</h2>
+    <div class="two">
+      <div class="card reveal"><h3>Is Housewise free?</h3><p>The open parts (protocol, firmware, device templates, guides and the code from the videos) are free under Apache-2.0. The hosted dashboard, API and MCP server will be free to use.</p></div>
+      <div class="card reveal"><h3>What do I need?</h3><p>A Raspberry Pi as the hub on your home network, and small boards such as the ESP32-S3 for the devices. The hub is being built now (phase 1).</p></div>
+      <div class="card reveal"><h3>Does it work without the internet?</h3><p>Yes. Rules and controls run on the hub with no AI and no internet, and both AI models run on the hub, offline.</p></div>
+      <div class="card reveal"><h3>Which languages?</h3><p>The videos are in English and Persian, with subtitles. Later, Karavoice will speak Persian to Housewise.</p></div>
+      <div class="card reveal"><h3>Where does my data go?</h3><p>It stays in your home by default: the hub keeps the devices, rules and updates. Risky actions such as heat, locks and doors wait for your yes, every time.</p></div>
     </div>
   </section>
 
