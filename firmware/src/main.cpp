@@ -40,6 +40,12 @@ static Preferences prefs;                 // NVS: the OTA in progress, so the re
 static SemaphoreHandle_t lock = nullptr;   // MQTT task -> loop()
 
 static volatile bool connected = false, justConnected = false;
+// Board check (T-074): each heartbeat goes out with QoS 1, so the broker on the service point (where the hub runs)
+// answers with a PUBACK. The time from sending to that answer is the round trip to the hub's broker; the next
+// heartbeat reports it as rtt_ms. The MQTT task sets these, loop() reads them (32-bit values, so no torn reads).
+static volatile int hbMsgId = -1, lastAckId = -1;
+static volatile uint32_t hbSentMs = 0, lastAckMs = 0;
+static volatile int32_t rttMs = -1;
 static String pendingAction, pendingOta;  // filled by the MQTT task, handled in loop()
 static bool ledOn = false;
 static bool provePending = false;         // this build still has to prove itself (ESP_OTA_IMG_PENDING_VERIFY)
@@ -139,8 +145,20 @@ static void sendTemperature() {
 
 static bool sendHeartbeat() {
   String hb = String("{\"uptime_s\":") + (millis() / 1000) + ",\"fw\":\"" HW_FW_VERSION "\",\"rssi_dbm\":" +
-              constrain(WiFi.RSSI(), -127, 0) + ",\"heap_free\":" + ESP.getFreeHeap() + "}";
-  return pub("hb", hb, false, 0) >= 0;
+              constrain(WiFi.RSSI(), -127, 0) + ",\"heap_free\":" + ESP.getFreeHeap();
+  if (rttMs >= 0) hb += String(",\"rtt_ms\":") + min((int32_t)60000, (int32_t)rttMs);
+  hb += "}";
+  uint32_t t = millis();
+  int id = pub("hb", hb, false, 1);  // QoS 1: the PUBACK times the round trip (board check, T-074)
+  if (id > 0) {
+    hbSentMs = t;
+    hbMsgId = id;
+    if (lastAckId == id) {  // the answer came before we noted the id (a fast local broker)
+      rttMs = lastAckMs - t;
+      hbMsgId = -1;
+    }
+  }
+  return id >= 0;
 }
 
 static String description(const String &href) {
@@ -288,6 +306,16 @@ static void onMqtt(void *, esp_event_base_t, int32_t eventId, void *data) {
       break;
     case MQTT_EVENT_DISCONNECTED:
       connected = false;
+      hbMsgId = -1;  // a heartbeat resent after a reconnect would time the outage, not the network
+      break;
+    case MQTT_EVENT_PUBLISHED:  // the broker's PUBACK for a QoS 1 message
+      if (e->msg_id == hbMsgId) {
+        rttMs = millis() - hbSentMs;
+        hbMsgId = -1;
+      } else {
+        lastAckMs = millis();
+        lastAckId = e->msg_id;
+      }
       break;
     case MQTT_EVENT_DATA: {
       if (e->current_data_offset != 0 || e->data_len != e->total_data_len) break;  // only whole messages

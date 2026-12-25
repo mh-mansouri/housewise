@@ -33,6 +33,7 @@ for build, href in [(b, h) for b in ("plain", "door") for h in ("mqtt://housewis
     cases = [("desc", desc), ("avail", "online"), ("avail", "offline"),
              ("prop/temperature", 41.5), ("prop/on", True), ("act/turn_on", None), ("act/toggle", None),
              ("hb", {"uptime_s": 61, "fw": "0.1.0", "rssi_dbm": -58, "heap_free": 201000}),
+             ("hb", {"uptime_s": 121, "fw": "0.4.0", "rssi_dbm": -58, "heap_free": 201000, "rtt_ms": 14}),
              ("event/error", {"message": "Unknown action", "action": "blink", "code": "unknown_action"}),
              ("ota/status", {"id": "ota-0001", "state": "downloading", "progress": 40}),
              ("ota/status", {"id": "ota-0001", "state": "verifying"}),

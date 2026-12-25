@@ -1,5 +1,6 @@
 [
   { "why": "action not in the description", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/act/explode", "payload": null },
+  { "why": "heartbeat round trip below zero", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/hb", "payload": { "uptime_s": 61, "fw": "0.4.0", "rtt_ms": -5 } },
   { "why": "action input out of range", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/act/set_brightness", "payload": 150 },
   { "why": "input sent to an action that takes none", "device": "porch-light", "topic": "housewise/v0/dev/porch-light/act/turn_off", "payload": { "now": true } },
   { "why": "property value of the wrong type", "device": "living-room-temp", "topic": "housewise/v0/dev/living-room-temp/prop/temperature", "payload": "hot" },

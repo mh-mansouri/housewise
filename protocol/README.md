@@ -26,7 +26,7 @@ Every topic starts with `housewise/v0/dev/{device}/`. `{device}` is the device i
 | `act/{action}` | hub → device | The action's input, or `null` | no | 1 | The action's `input` in the description |
 | `event/error` | device → hub | `{"message", "action"?, "code"?}` | no | 1 | [error](schemas/error.schema.json) |
 | `event/{event}` | device → hub | The event's data | no | 1 | The event's `data` in the description |
-| `hb` | device → hub | Heartbeat: uptime, firmware, signal | no | 0 | [heartbeat](schemas/heartbeat.schema.json) |
+| `hb` | device → hub | Heartbeat: uptime, firmware, signal, free memory, round trip to the broker (`rtt_ms`, optional) | no | 0, or 1 to measure `rtt_ms` | [heartbeat](schemas/heartbeat.schema.json) |
 | `ota` | hub → device | OTA request: version, URL, SHA-256, size | no | 1 | [ota-request](schemas/ota-request.schema.json) |
 | `ota/status` | device → hub | OTA progress, failure or roll-back | no | 1 | [ota-status](schemas/ota-status.schema.json) |
 

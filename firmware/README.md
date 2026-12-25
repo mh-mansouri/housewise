@@ -8,7 +8,7 @@ Built for the Waveshare ESP32-S3-Zero (its on-board RGB LED is on GPIO 21); no w
 |---|---|
 | Talks to the hub | MQTT, its own login, a last will (`avail` = `"offline"`); TLS when `HW_MQTT_CA` is set |
 | Says what it is | A WoT Thing Description on `desc` ([template](src/description.h)): property `temperature` (the chip's own sensor, reads warmer than the room), property `on`, actions `turn_on`, `turn_off`, `toggle` (none risky), event `error` |
-| Heartbeat | `hb` every 60 s: uptime, firmware version, Wi-Fi signal, free memory |
+| Heartbeat | `hb` every 60 s: uptime, firmware version, Wi-Fi signal, free memory, and the board check's round trip: each heartbeat goes out with QoS 1, the broker's PUBACK times it, the next heartbeat reports it as `rtt_ms` (from 0.4.0) |
 | OTA update | The hub sends `ota` (version, URL, SHA-256, size). The board downloads it, checks the SHA-256 **before** it switches (a mismatch keeps the old build and reports `failed`), then reboots |
 | Way back | A new build marks itself valid only after it reaches the broker and sends a heartbeat within 120 s. If it crashes, loses power or never gets there, the bootloader starts the old build again ([ESP-IDF app rollback](https://docs.espressif.com/projects/esp-idf/en/v4.4.7/esp32s3/api-reference/system/ota.html#app-rollback), on in the ESP32 Arduino core 2.0.17 for the ESP32-S3), and the old build reports `rolled-back` |
 | Libraries | Only what ships with the ESP32 Arduino core: ESP-IDF's MQTT client and cJSON, mbedTLS, `Update`, `HTTPClient` |
