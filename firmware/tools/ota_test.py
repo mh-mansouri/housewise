@@ -89,13 +89,25 @@ def serve_on_hub(ssh, bins):
     subprocess.run(["ssh", ssh, "mkdir -p /tmp/hw-fw"], check=True)
     for name, path in bins.items():
         subprocess.run(["scp", "-q", str(path), "%s:/tmp/hw-fw/%s.bin" % (ssh, name)], check=True)
-    proc = subprocess.Popen(["ssh", ssh, "cd /tmp/hw-fw && exec timeout 900 python3 -m http.server %d" % PORT],
+    stop_on_hub(ssh)  # a server left from an earlier run would hold the port and drop every download
+    # Its log goes nowhere: once this ssh line closes, a log written to it fails and cuts the download (-5).
+    proc = subprocess.Popen(["ssh", ssh, "cd /tmp/hw-fw && echo $$ > server.pid && "
+                             "exec timeout 900 python3 -m http.server %d >/dev/null 2>&1" % PORT],
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(2)
     return "http://%s:%d" % (socket.gethostbyname(host), PORT), proc
 
 
-def ota_request(oid, version, url, data, sha=None):
+def stop_on_hub(ssh):
+    """Ends the file server started by serve_on_hub, by its own PID (never by name)."""
+    subprocess.run(["ssh", ssh, "f=/tmp/hw-fw/server.pid; [ -f $f ] && kill $(cat $f) 2>/dev/null; rm -f $f; true"])
+
+
+def ota_request(oid, version, url, data, sha=None, device=None):
+    """`device`: refuse an image built for another board. The id comes from include/config.h at build time, so a
+    build made with the wrong config.h would take over that other board's name and login (seen 25 Dec 2026)."""
+    if device and ('"%s"' % device).encode() not in data and device.encode() + b"\0" not in data:
+        raise SystemExit("this image is not built for %s (wrong include/config.h?): not sent" % device)
     return {"id": oid, "version": version, "url": url, "size": len(data),
             "sha256": sha or hashlib.sha256(data).hexdigest()}
 
@@ -142,7 +154,7 @@ def main():
     good, bad = bins["ota-good"].read_bytes(), bins["ota-never-connects"].read_bytes()
 
     def ota_good():
-        b.send("ota", ota_request("t041-good", "0.2.0", url + "/ota-good.bin", good))
+        b.send("ota", ota_request("t041-good", "0.2.0", url + "/ota-good.bin", good, device=a.device))
         for state in ("downloading", "verifying", "rebooting"):
             b.wait(lambda r, p: r == "ota/status" and p.get("state") == state, 90, "ota/status " + state)
         b.wait(lambda r, p: r == "ota/status" and p.get("state") == "done" and p.get("version") == "0.2.0", 150,
@@ -150,13 +162,13 @@ def main():
         b.wait(lambda r, p: r == "hb" and p.get("fw") == "0.2.0", 75, "heartbeat from 0.2.0")
 
     def bad_checksum():
-        b.send("ota", ota_request("t041-badsha", "0.3.0", url + "/ota-good.bin", good, sha="0" * 64))
+        b.send("ota", ota_request("t041-badsha", "0.3.0", url + "/ota-good.bin", good, sha="0" * 64, device=a.device))
         p = b.wait(lambda r, p: r == "ota/status" and p.get("state") == "failed", 90, "ota/status failed")
         assert "sha256" in p.get("error", ""), "failed, but not for the checksum: %s" % p
         b.wait(lambda r, p: r == "hb" and p.get("fw") == "0.2.0", 75, "heartbeat: still 0.2.0")
 
     def roll_back():
-        b.send("ota", ota_request("t041-never", "0.2.1", url + "/ota-never-connects.bin", bad))
+        b.send("ota", ota_request("t041-never", "0.2.1", url + "/ota-never-connects.bin", bad, device=a.device))
         b.wait(lambda r, p: r == "ota/status" and p.get("state") == "rebooting", 120, "ota/status rebooting")
         p = b.wait(lambda r, p: r == "ota/status" and p.get("state") == "rolled-back", 240, "ota/status rolled-back")
         assert p.get("version") == "0.2.0", "rolled back to %s, not 0.2.0" % p.get("version")
@@ -169,6 +181,7 @@ def main():
         step("build that never connects rolls back", roll_back)
     finally:
         server.terminate()
+        stop_on_hub(a.ssh)
         b.c.loop_stop()
     for p in b.problems:
         print("PROTOCOL", p)
