@@ -19,7 +19,7 @@ code from the videos.
 |---|---|---|
 | [`docs/vision.md`](docs/vision.md) | The idea, the principles, the roadmap | v1 |
 | [`protocol/`](protocol/) | How devices talk to the hub: MQTT topics + JSON Schemas, based on W3C WoT Thing Description 1.1 | v0.1 draft |
-| [`demos/`](demos/) | Code from the videos: [a small AI in ten lines](demos/f1-ten-lines/), [count a model's parameters](demos/f2-count-parameters/), [cut a sentence into tokens](demos/s1-tokens/), [the words closest to a word](demos/s2-vectors/), [turn the knobs: temperature, top-p, context](demos/f3-knobs/), [watch an AI pick its next word](demos/s3-next-word/) | F1, F2, F3, S1, S2, S3 ready |
+| [`demos/`](demos/) | Code from the videos: [a small AI in ten lines](demos/f1-ten-lines/), [count a model's parameters](demos/f2-count-parameters/), [cut a sentence into tokens](demos/s1-tokens/), [the words closest to a word](demos/s2-vectors/), [turn the knobs: temperature, top-p, context](demos/f3-knobs/), [watch an AI pick its next word](demos/s3-next-word/), [a small student taught by DeepSeek-R1](demos/s8-student/) | F1, F2, F3, S1, S2, S3, S8 ready |
 | [`site/`](site/) | The one-page site at [housewise.dev](https://housewise.dev) | v1 |
 | [`firmware/`](firmware/) | ESP32-S3 sample device: chip temperature, LED, OTA updates that roll back by themselves | Tested on a real board, 15 Dec 2026 |
 | [`firmware/uno-serial/`](firmware/uno-serial/) | Arduino Uno over USB: temperature, humidity, LED; a bridge program joins it to the home like a Wi-Fi board | Built and tested with a pretend board, 18 Dec 2026; real board next |
