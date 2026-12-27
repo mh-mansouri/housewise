@@ -3,6 +3,10 @@ name = "housewise"
 pages_build_output_dir = "site"
 compatibility_date = "2026-12-08"
 
+# Run the function next to its database (one trip per sign-up).
+[placement]
+mode = "smart"
+
 # The test list (functions/api/waitlist.js). The database was created with jurisdiction "eu".
 [[d1_databases]]
 binding = "WAITLIST"

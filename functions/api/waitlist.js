@@ -44,15 +44,16 @@ export async function onRequest({ request, env }) {
 
   const day = new Date().toISOString().slice(0, 10);
   try {
-    const today = await env.WAITLIST.prepare("SELECT COUNT(*) AS n FROM signups WHERE day = ?1").bind(day).first();
-    if (today && today.n >= DAILY_CAP) return reply({ ok: false, error: "busy" }, 429);
-    // The same email twice keeps one row; a new answer replaces an empty one.
-    await env.WAITLIST.prepare(
-      "INSERT INTO signups (day, email, idea, lang) VALUES (?1, ?2, ?3, ?4) " +
+    // One trip to the database (it answers one write at a time; crowd test 27 Dec): the daily cap and the
+    // insert in one statement. The same email twice keeps one row; a new answer replaces an empty one.
+    const res = await env.WAITLIST.prepare(
+      "INSERT INTO signups (day, email, idea, lang) SELECT ?1, ?2, ?3, ?4 " +
+        "WHERE (SELECT COUNT(*) FROM signups WHERE day = ?1) < ?5 " +
         "ON CONFLICT(email) DO UPDATE SET idea = CASE WHEN excluded.idea <> '' THEN excluded.idea ELSE signups.idea END"
     )
-      .bind(day, email, idea, lang)
+      .bind(day, email, idea, lang, DAILY_CAP)
       .run();
+    if (!res.meta || !res.meta.changes) return reply({ ok: false, error: "busy" }, 429);
   } catch {
     return reply({ ok: false, error: "store" }, 503);
   }
