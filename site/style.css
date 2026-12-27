@@ -217,3 +217,20 @@ nav.top.light .nav-toggle:hover { background: var(--lilac); }
   .nav-panel { width: min(300px, calc(100vw - 30px)); }
 }
 main section[id] { scroll-margin-top: 64px; }
+
+/* Test list form (#join) */
+.jointext { flex: 1 1 320px; max-width: 520px; }
+.jointext .follow { margin-top: 12px; font-size: .95rem; }
+.jointext .follow a, .join .consent a { color: var(--gold-soft); }
+form.join { flex: 1 1 320px; max-width: 460px; display: grid; gap: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; padding: 20px; }
+form.join label { font-weight: 700; font-size: .95rem; }
+form.join .opt { font-weight: 400; opacity: .8; }
+form.join input[type=email], form.join input[type=text] { font: inherit; padding: 11px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.95); color: var(--ink); margin-bottom: 6px; }
+form.join input:focus-visible, form.join button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+form.join .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; line-height: 1.4; }
+form.join .consent input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+form.join button { border: 0; cursor: pointer; font: inherit; font-weight: 700; justify-self: start; margin-top: 4px; }
+form.join button:disabled { opacity: .6; cursor: wait; }
+form.join .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+form.join .msg { margin: 4px 0 0; min-height: 1.4em; font-size: .95rem; }
+form.join .msg.err { color: #ffd0d0; }

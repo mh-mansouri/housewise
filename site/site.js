@@ -132,3 +132,28 @@
     }
   })();
 })();
+
+/* Test list (#join): posts to /api/waitlist (functions/api/waitlist.js); nothing is stored in the browser. */
+(function () {
+  var f = document.getElementById("joinForm"); if (!f) return;
+  var msg = document.getElementById("joinMsg"), btn = f.querySelector("button");
+  var say = function (t, ok) { msg.textContent = t; msg.className = "msg " + (ok ? "ok" : "err"); };
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = f.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { say("Please check your email address.", false); f.email.focus(); return; }
+    if (!f.consent.checked) { say("Please tick the box, so we may email you about the test.", false); return; }
+    btn.disabled = true; say("Saving…", true);
+    fetch("/api/waitlist", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: email, idea: f.idea.value, website: f.website.value, consent: true,
+        lang: (document.documentElement.lang || "en").slice(0, 2) }) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (d) {
+        if (d.ok) { f.reset(); say("Thank you! You are on the list. We write when the test starts.", true); }
+        else if (d.error === "email") say("Please check your email address.", false);
+        else say("That did not work. Please try again in a minute, or email contact@housewise.dev.", false);
+      })
+      .catch(function () { say("No connection. Please try again in a minute.", false); })
+      .then(function () { btn.disabled = false; });
+  });
+})();

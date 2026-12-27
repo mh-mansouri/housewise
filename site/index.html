@@ -76,8 +76,8 @@
       <h1>Say it.<br><span class="grad">Your home codes it.</span></h1>
       <p class="lead">Housewise is a smart home with its own AI. You describe a device in plain words; the AI on your hub writes its code. It works offline, and plain code checks everything the AI does.</p>
       <div class="ctas">
-        <a class="btn gold" href="#videos">Watch the videos</a>
-        <a class="btn ghost" href="https://github.com/mh-mansouri/housewise">See the code on GitHub</a>
+        <a class="btn gold" href="#join">Join the test list</a>
+        <a class="btn ghost" href="#videos">Watch the videos</a>
       </div>
     </div>
 
@@ -224,13 +224,23 @@
     </div>
   </section>
 
-  <section class="band cta">
+  <section class="band cta" id="join">
     <div class="wrap ctarow">
-      <div><h2>Follow the build</h2><p>New episodes, code and devices as they land.</p></div>
-      <div class="ctas">
-        <a class="btn gold" href="https://www.youtube.com/@iotmentor">Subscribe on YouTube</a>
-        <a class="btn ghost" href="https://github.com/mh-mansouri/housewise">Star on GitHub</a>
+      <div class="jointext">
+        <h2>Test Housewise in your home</h2>
+        <p>We are looking for the first 20 testers with a Raspberry Pi or an ESP32 board. Leave your email and we write to you when the test starts. We only write about the test.</p>
+        <p class="follow">Or follow the build: <a href="https://www.youtube.com/@iotmentor">YouTube</a> · <a href="https://github.com/mh-mansouri/housewise">GitHub</a></p>
       </div>
+      <form class="join" id="joinForm" novalidate>
+        <label for="jEmail">Email</label>
+        <input id="jEmail" type="email" name="email" required autocomplete="email" maxlength="254" inputmode="email">
+        <label for="jIdea">What would you build first? <span class="opt">(optional)</span></label>
+        <input id="jIdea" type="text" name="idea" maxlength="300" placeholder="A door sensor that turns on the hall light">
+        <div class="hp" aria-hidden="true"><label for="jSite">Leave this empty</label><input id="jSite" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" name="consent" required> Email me about the Housewise test. I can leave at any time (<a href="privacy#waitlist">privacy</a>).</label>
+        <button class="btn gold" type="submit">Join the test list</button>
+        <p class="msg" id="joinMsg" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 

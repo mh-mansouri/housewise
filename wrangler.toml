@@ -1,0 +1,10 @@
+# Cloudflare Pages settings for housewise.dev (read by Pages builds and by `wrangler pages dev`).
+name = "housewise"
+pages_build_output_dir = "site"
+compatibility_date = "2026-12-08"
+
+# The test list (functions/api/waitlist.js). The database was created with jurisdiction "eu".
+[[d1_databases]]
+binding = "WAITLIST"
+database_name = "housewise-waitlist"
+database_id = "842754fb-d447-4158-8c65-54a8fb93e8eb"
