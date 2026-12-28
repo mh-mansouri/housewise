@@ -6,3 +6,6 @@ __pycache__/
 *.safetensors
 .env
 .pio/
+
+# Cloudflare wrangler local cache
+.wrangler/
