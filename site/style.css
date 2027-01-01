@@ -217,3 +217,5 @@ nav.top.light .nav-toggle:hover { background: var(--lilac); }
   .nav-panel { width: min(300px, calc(100vw - 30px)); }
 }
 main section[id] { scroll-margin-top: 64px; }
+
+p.small { font-size: .88rem; opacity: .8; margin-top: 8px; }

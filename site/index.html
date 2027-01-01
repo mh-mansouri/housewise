@@ -25,7 +25,7 @@
 {"@type": "Question", "name": "What do I need?", "acceptedAnswer": {"@type": "Answer", "text": "A Raspberry Pi as the hub on your home network, and small boards such as the ESP32-S3 for the devices. The hub is being built now (phase 1)."}},
 {"@type": "Question", "name": "Does it work without the internet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Rules and controls run on the hub with no AI and no internet, and both AI models run on the hub, offline."}},
 {"@type": "Question", "name": "Which languages?", "acceptedAnswer": {"@type": "Answer", "text": "The videos are in English and Persian, with subtitles. Later, Karavoice will speak Persian to Housewise."}},
-{"@type": "Question", "name": "Where does my data go?", "acceptedAnswer": {"@type": "Answer", "text": "It stays in your home by default: the hub keeps the devices, rules and updates. Risky actions such as heat, locks and doors wait for your yes, every time."}}]}]}</script>
+{"@type": "Question", "name": "Where does my data go?", "acceptedAnswer": {"@type": "Answer", "text": "Your readings and commands go only to devices you own. Away from home they travel through an encrypted tunnel that neither we nor Tailscale can read. Risky actions, such as switching heat on or unlocking a door, wait for your yes, every time."}}]}]}</script>
 </head>
 <body>
 
@@ -134,7 +134,7 @@
     <p class="kicker">Built to be safe</p>
     <h2>The AI proposes. <span class="hl">Code decides.</span></h2>
     <div class="grid5">
-      <div class="rule reveal"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg><h3>The AI lives at home</h3><p>Both models run on your hub, offline. Your data stays home by default.</p></div>
+      <div class="rule reveal"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg><h3>The AI lives at home</h3><p>Both models run on your hub, offline. Your readings and commands go only to devices you own.</p></div>
       <div class="rule reveal"><svg viewBox="0 0 24 24"><path d="M4 12h5l3-6 3 12 3-6h2"/></svg><h3>Never in the live loop</h3><p>The AI proposes, code checks, code acts.</p></div>
       <div class="rule reveal"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><h3>Risky actions ask you</h3><p>Heat, locks, doors and anything on mains need your yes, every time.</p></div>
       <div class="rule reveal"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><h3>No firmware without your OK</h3><p>Every device update waits for your approval.</p></div>
@@ -195,7 +195,7 @@
       <div class="card reveal"><h3>What do I need?</h3><p>A Raspberry Pi as the hub on your home network, and small boards such as the ESP32-S3 for the devices. The hub is being built now (phase 1).</p></div>
       <div class="card reveal"><h3>Does it work without the internet?</h3><p>Yes. Rules and controls run on the hub with no AI and no internet, and both AI models run on the hub, offline.</p></div>
       <div class="card reveal"><h3>Which languages?</h3><p>The videos are in English and Persian, with subtitles. Later, Karavoice will speak Persian to Housewise.</p></div>
-      <div class="card reveal"><h3>Where does my data go?</h3><p>It stays in your home by default: the hub keeps the devices, rules and updates. Risky actions such as heat, locks and doors wait for your yes, every time.</p></div>
+      <div class="card reveal"><h3>Where does my data go?</h3><p>Your readings and commands go only to devices you own. Away from home they travel through an encrypted tunnel that neither we nor Tailscale can read. Risky actions, such as switching heat on or unlocking a door, wait for your yes, every time.</p><p class="small">Tailscale sees only which of your devices are online, not what they send; you can run your own server (Headscale) to avoid even that.</p></div>
     </div>
   </section>
 
